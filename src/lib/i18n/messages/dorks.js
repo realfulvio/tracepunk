@@ -1,6 +1,9 @@
 // Google Dork Generator: page, target types, categories and dork labels.
 export default {
 	en: {
+		'category.italy.label': 'Italian forums & wikis',
+		'category.italy.description': 'Mentions on large Italian forums and wikis.',
+		'dork.itForums': 'Any Italian forum',
 		intro:
 			'Pick what you are looking for, enter it and get ready-made Google dorks grouped by type. Each one opens the search directly on Google.',
 		targetHeading: 'Target',
@@ -62,6 +65,9 @@ export default {
 		'dork.errors': 'Error pages'
 	},
 	it: {
+		'category.italy.label': 'Forum e wiki italiani',
+		'category.italy.description': 'Citazioni nei grandi forum e wiki italiani.',
+		'dork.itForums': 'Qualsiasi forum italiano',
 		intro:
 			'Scegli cosa stai cercando, inseriscilo e ottieni Google dork pronti, raggruppati per tipo. Ognuno apre direttamente la ricerca su Google.',
 		targetHeading: 'Obiettivo',
@@ -123,6 +129,9 @@ export default {
 		'dork.errors': 'Pagine di errore'
 	},
 	fr: {
+		'category.italy.label': 'Forums et wikis italiens',
+		'category.italy.description': 'Mentions sur les grands forums et wikis italiens.',
+		'dork.itForums': 'Tout forum italien',
 		intro:
 			"Choisissez ce que vous recherchez, saisissez-le et obtenez des Google dorks prêts à l'emploi, regroupés par type. Chacun ouvre directement la recherche sur Google.",
 		targetHeading: 'Cible',
@@ -185,6 +194,9 @@ export default {
 		'dork.errors': "Pages d'erreur"
 	},
 	ja: {
+		'category.italy.label': 'イタリアのフォーラム・Wiki',
+		'category.italy.description': 'イタリアの大規模フォーラムや Wiki での言及。',
+		'dork.itForums': 'イタリアのフォーラム全般',
 		intro:
 			'探したい対象の種類を選んで入力すると、種類ごとにまとめた Google dork がすぐに使える形で得られます。それぞれ Google で直接検索を開きます。',
 		targetHeading: '対象',

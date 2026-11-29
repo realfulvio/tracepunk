@@ -1,0 +1,137 @@
+{
+ "license": [
+  "Italian forums and wikis curated for TRACE//PUNK, 2026-11-29.",
+  "Same rule format as WhatsMyName; each rule was checked against one existing and one missing account."
+ ],
+ "sites": [
+  {
+   "name": "Wikipedia (it)",
+   "uri_check": "https://it.wikipedia.org/w/api.php?action=query&list=users&ususers={account}&format=json",
+   "uri_pretty": "https://it.wikipedia.org/wiki/Utente:{account}",
+   "e_code": 200,
+   "e_string": "\"userid\"",
+   "m_code": 200,
+   "m_string": "\"missing\"",
+   "cat": "italy",
+   "known": [
+    "Jimbo Wales"
+   ]
+  },
+  {
+   "name": "Wikizionario (it)",
+   "uri_check": "https://it.wiktionary.org/w/api.php?action=query&list=users&ususers={account}&format=json",
+   "uri_pretty": "https://it.wiktionary.org/wiki/Utente:{account}",
+   "e_code": 200,
+   "e_string": "\"userid\"",
+   "m_code": 200,
+   "m_string": "\"missing\"",
+   "cat": "italy",
+   "known": [
+    "Jimbo Wales"
+   ]
+  },
+  {
+   "name": "Wikiquote (it)",
+   "uri_check": "https://it.wikiquote.org/w/api.php?action=query&list=users&ususers={account}&format=json",
+   "uri_pretty": "https://it.wikiquote.org/wiki/Utente:{account}",
+   "e_code": 200,
+   "e_string": "\"userid\"",
+   "m_code": 200,
+   "m_string": "\"missing\"",
+   "cat": "italy",
+   "known": [
+    "Jimbo Wales"
+   ]
+  },
+  {
+   "name": "Wikibooks (it)",
+   "uri_check": "https://it.wikibooks.org/w/api.php?action=query&list=users&ususers={account}&format=json",
+   "uri_pretty": "https://it.wikibooks.org/wiki/Utente:{account}",
+   "e_code": 200,
+   "e_string": "\"userid\"",
+   "m_code": 200,
+   "m_string": "\"missing\"",
+   "cat": "italy",
+   "known": [
+    "Jimbo Wales"
+   ]
+  },
+  {
+   "name": "Wikisource (it)",
+   "uri_check": "https://it.wikisource.org/w/api.php?action=query&list=users&ususers={account}&format=json",
+   "uri_pretty": "https://it.wikisource.org/wiki/Utente:{account}",
+   "e_code": 200,
+   "e_string": "\"userid\"",
+   "m_code": 200,
+   "m_string": "\"missing\"",
+   "cat": "italy",
+   "known": [
+    "Jimbo Wales"
+   ]
+  },
+  {
+   "name": "Wikivoyage (it)",
+   "uri_check": "https://it.wikivoyage.org/w/api.php?action=query&list=users&ususers={account}&format=json",
+   "uri_pretty": "https://it.wikivoyage.org/wiki/Utente:{account}",
+   "e_code": 200,
+   "e_string": "\"userid\"",
+   "m_code": 200,
+   "m_string": "\"missing\"",
+   "cat": "italy",
+   "known": [
+    "Jimbo Wales"
+   ]
+  },
+  {
+   "name": "Wikinotizie (it)",
+   "uri_check": "https://it.wikinews.org/w/api.php?action=query&list=users&ususers={account}&format=json",
+   "uri_pretty": "https://it.wikinews.org/wiki/Utente:{account}",
+   "e_code": 200,
+   "e_string": "\"userid\"",
+   "m_code": 200,
+   "m_string": "\"missing\"",
+   "cat": "italy",
+   "known": [
+    "Jimbo Wales"
+   ]
+  },
+  {
+   "name": "Wikiversità (it)",
+   "uri_check": "https://it.wikiversity.org/w/api.php?action=query&list=users&ususers={account}&format=json",
+   "uri_pretty": "https://it.wikiversity.org/wiki/Utente:{account}",
+   "e_code": 200,
+   "e_string": "\"userid\"",
+   "m_code": 200,
+   "m_string": "\"missing\"",
+   "cat": "italy",
+   "known": [
+    "Jimbo Wales"
+   ]
+  },
+  {
+   "name": "Forum Italia (Developers Italia)",
+   "uri_check": "https://forum.italia.it/u/{account}.json",
+   "uri_pretty": "https://forum.italia.it/u/{account}",
+   "e_code": 200,
+   "e_string": "\"username\"",
+   "m_code": 404,
+   "m_string": "not_found",
+   "cat": "italy",
+   "known": [
+    "system"
+   ]
+  },
+  {
+   "name": "Forum Ubuntu-it",
+   "uri_check": "https://forum.ubuntu-it.org/memberlist.php?mode=viewprofile&un={account}",
+   "e_code": 200,
+   "e_string": "Si sta visualizzando il profilo di",
+   "m_code": 404,
+   "m_string": "non esiste",
+   "cat": "italy",
+   "known": [
+    "Janvitus"
+   ]
+  }
+ ]
+}

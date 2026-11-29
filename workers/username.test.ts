@@ -1,6 +1,6 @@
 /** Modified Workers-port tests for FreeOSINT-UI by kerlo (Kerlooo). */
 import { describe, expect, it, vi } from 'vitest';
-import { detect, handleUsername, parseSites, siteRequest, sites } from './username';
+import { detect, handleUsername, mergeSherlock, parseSites, siteRequest, sites } from './username';
 vi.mock('./http', async (importOriginal) => ({
 	...(await importOriginal<typeof import('./http')>()),
 	fetchText: vi.fn()
@@ -108,4 +108,139 @@ it('does not report a match from an incomplete body', async () => {
 		status: 'unknown',
 		reason: 'The response exceeded the size limit; detection is inconclusive.'
 	});
+});
+
+describe('Sherlock rules', () => {
+	const base = parseSites({ sites: [raw] });
+	const merged = mergeSherlock(base, {
+		Example: { url: 'https://example.com/{}', errorType: 'status_code' },
+		Other: { url: 'https://www.example.com/u/{}', errorType: 'status_code' },
+		Status: { url: 'https://status.test/{}', errorType: 'status_code', errorCode: 410 },
+		Message: {
+			url: 'https://message.test/{}',
+			urlProbe: 'https://api.message.test/{}',
+			errorType: 'message',
+			errorMsg: ['Not here', 'Gone'],
+			regexCheck: '^[a-z]+$'
+		},
+		Redirect: { url: 'https://redirect.test/{}', errorType: 'response_url' },
+		Python: { url: 'https://python.test/{}', errorType: 'status_code', regexCheck: '(?i)^a$' },
+		Post: {
+			url: 'https://post.test/{}',
+			errorType: 'status_code',
+			request_method: 'POST',
+			request_payload: { username: '{}' }
+		},
+		Adult: { url: 'https://adult.test/{}', errorType: 'status_code', isNSFW: true }
+	});
+	const byName = (name: string) => merged.find((s) => s.name === name)!;
+
+	it('adds only sites not covered by WhatsMyName and skips redirect rules', () => {
+		expect(merged.map((s) => s.name)).toEqual([
+			'Example',
+			'Status',
+			'Message',
+			'Python',
+			'Post',
+			'Adult'
+		]);
+		expect(byName('Status')).toMatchObject({ id: 'sherlock-status', source: 'sherlock' });
+		expect(byName('Adult').category).toBe('xx NSFW xx');
+		expect(byName('Python').sherlock?.regex).toBeUndefined();
+	});
+
+	it('uses the probe URL for checks and the public URL for the profile', () => {
+		expect(siteRequest(byName('Message'), 'john')).toMatchObject({
+			check: 'https://api.message.test/john',
+			profile: 'https://message.test/john'
+		});
+		const post = byName('Post');
+		expect(post.method).toBe('POST');
+		expect(post.headers['Content-Type']).toBe('application/json');
+		expect(siteRequest(post, 'john').body).toBe('{"username":"john"}');
+	});
+
+	it('detects status-code rules', () => {
+		const site = byName('Status');
+		expect(detect(site, 200, '')[0]).toBe('found');
+		expect(detect(site, 404, '')[0]).toBe('not_found');
+		expect(detect(site, 301, '')[0]).toBe('not_found');
+		expect(detect(site, 410, '')[0]).toBe('not_found');
+		expect(detect(site, 429, '')[0]).toBe('unknown');
+		expect(detect(site, 500, '')[0]).toBe('unknown');
+	});
+
+	it('detects message rules without trusting redirects', () => {
+		const site = byName('Message');
+		expect(detect(site, 200, 'Welcome')[0]).toBe('found');
+		expect(detect(site, 200, 'User Gone')[0]).toBe('not_found');
+		expect(detect(site, 404, 'Not here')[0]).toBe('not_found');
+		expect(detect(site, 302, '')[0]).toBe('unknown');
+		expect(detect(site, 403, 'Welcome')[0]).toBe('unknown');
+	});
+
+	it('bundles Sherlock and the Italian pack with credits', async () => {
+		const list = (await handleUsername(new URL('https://local/api/username/sites'))) as {
+			sources: { id: string; license: string | null }[];
+			sites: { id: string; source: string; category: string }[];
+		};
+		expect(list.sources.map((s) => s.id)).toEqual(['whatsmyname', 'sherlock', 'italia']);
+		expect(list.sites.filter((s) => s.source === 'sherlock').length).toBeGreaterThan(150);
+		const italian = list.sites.filter((s) => s.source === 'italia');
+		expect(italian.length).toBeGreaterThanOrEqual(10);
+		expect(italian.every((s) => s.category === 'italy')).toBe(true);
+		expect(new Set(list.sites.map((s) => s.id)).size).toBe(list.sites.length);
+	});
+
+	it('rejects usernames the site does not accept without a request', async () => {
+		const id = [...sites.values()].find(
+			(s) => s.sherlock?.regex?.source === '^[A-Za-z0-9]{4,12}$'
+		)?.id;
+		expect(id).toBeDefined();
+		vi.mocked(fetchText).mockClear();
+		expect(
+			await handleUsername(new URL(`https://local/api/username/check?site=${id}&username=a.b`))
+		).toMatchObject({ status: 'not_found' });
+		expect(fetchText).not.toHaveBeenCalled();
+	});
+});
+
+describe('Italian pack', () => {
+	it('reads the MediaWiki API answers', () => {
+		const wiki = sites.get('wikipedia-it')!;
+		expect(wiki.source).toBe('italia');
+		expect(siteRequest(wiki, 'Mario').profile).toBe('https://it.wikipedia.org/wiki/Utente:Mario');
+		expect(detect(wiki, 200, '{"query":{"users":[{"userid":1,"name":"Mario"}]}}')[0]).toBe('found');
+		expect(detect(wiki, 200, '{"query":{"users":[{"name":"X","missing":""}]}}')[0]).toBe(
+			'not_found'
+		);
+	});
+});
+
+it('adds a profile preview to found profiles', async () => {
+	vi.mocked(fetchText).mockResolvedValue({
+		status: 200,
+		body: '{"id": 1, "name": "Synthetic Test", "avatar_url": "https://avatars.test/1"}',
+		headers: new Headers({ 'Content-Type': 'application/json' }),
+		complete: true
+	});
+	expect(
+		await handleUsername(
+			new URL('https://local/api/username/check?site=github-user&username=synthetic_test')
+		)
+	).toMatchObject({
+		status: 'found',
+		preview: { title: 'Synthetic Test', image: 'https://avatars.test/1' }
+	});
+	vi.mocked(fetchText).mockResolvedValue({
+		status: 404,
+		body: '{"status": "404"}',
+		headers: new Headers({ 'Content-Type': 'application/json' }),
+		complete: true
+	});
+	expect(
+		await handleUsername(
+			new URL('https://local/api/username/check?site=github-user&username=synthetic_test')
+		)
+	).toMatchObject({ status: 'not_found', preview: null });
 });

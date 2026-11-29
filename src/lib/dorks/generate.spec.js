@@ -79,3 +79,12 @@ describe('googleSearchUrl', () => {
 		);
 	});
 });
+
+describe('Italian forums and wikis', () => {
+	it('searches Italian forums for people but not for domains', () => {
+		const italy = generateDorks('username', 'mario_rossi').groups.find((g) => g.id === 'italy');
+		expect(italy.dorks.map((d) => d.query)).toContain('site:it.wikipedia.org "mario_rossi"');
+		expect(italy.dorks[0].query).toMatch(/^site:\.it \(inurl:forum/);
+		expect(generateDorks('domain', 'example.com').groups.some((g) => g.id === 'italy')).toBe(false);
+	});
+});

@@ -9,18 +9,32 @@
 	import UsernameStatusFilters from '$lib/components/UsernameStatusFilters.svelte';
 	import UsernameResultGroup from '$lib/components/UsernameResultGroup.svelte';
 	import ExportMenu from '$lib/components/ExportMenu.svelte';
+	import UsernameRemoval from '$lib/components/UsernameRemoval.svelte';
 	import { ApiError, apiGet } from '$lib/api.js';
 	import { remainingSites, replaceResult } from '$lib/username/session.js';
 	import { runPool } from '$lib/username/pool.js';
-	import { NSFW_CATEGORY, foundUrls, groupByCategory, summarize } from '$lib/username/results.js';
+	import {
+		NSFW_CATEGORY,
+		formatElapsed,
+		foundUrls,
+		groupByCategory,
+		siteCategories,
+		sortByRelevance,
+		summarize
+	} from '$lib/username/results.js';
 	import { normalizeUsername } from '$lib/username/validate.js';
+	import { VARIANT_MARKER, expandVariants } from '$lib/username/input.js';
+	import { findLeads } from '$lib/username/leads.js';
 	import { buildUsernameReport } from '$lib/username/report.js';
 	import { t } from '$lib/i18n/i18n.svelte.js';
 
 	const CONCURRENCY = 8;
 
-	/** @typedef {{ id: string, name: string, category: string, unreliable: boolean }} Site */
-	/** @typedef {{ site: string, name: string, category: string, status: string, url: string | null, http_status: number | null, reason: string, unreliable?: boolean }} Result */
+	/** @typedef {{ id: string, name: string, category: string, unreliable: boolean, source?: string }} Site */
+	/** @typedef {{ title: string | null, description: string | null, image: string | null }} Preview */
+	/** @typedef {{ site: string, name: string, category: string, status: string, url: string | null, http_status: number | null, reason: string, unreliable?: boolean, source?: string, preview?: Preview | null }} Result */
+
+	const IMAGES_KEY = 'usernameShowImages';
 
 	/** @type {Site[]} */
 	let sites = $state([]);
@@ -42,12 +56,31 @@
 	/** @type {AbortController | null} */
 	let controller = null;
 
+	/** @type {'category' | 'relevance'} */
+	let sortMode = $state('relevance');
+	let showImages = $state(false);
+	/** Categories left out of the next scan; empty means all. */
+	let excluded = $state(/** @type {string[]} */ ([]));
+	let fromUrlNote = $state('');
+	let startedAt = $state(0);
+	let finishedAt = $state(0);
+	let now = $state(0);
+	/** @type {ReturnType<typeof setInterval> | undefined} */
+	let ticker;
+
 	let counts = $derived(summarize(results));
 	let groups = $derived(groupByCategory(results, selected));
+	let relevant = $derived(sortByRelevance(results.filter((r) => selected.includes(r.status))));
+	let found = $derived(sortByRelevance(results.filter((r) => r.status === 'found')));
 	let urls = $derived(foundUrls(results));
-	let targetSites = $derived(
+	let leads = $derived(findLeads(results, scannedName));
+	let variants = $derived(input.includes(VARIANT_MARKER) ? expandVariants(input.trim()) : []);
+	let nsfwFiltered = $derived(
 		includeNsfw ? sites : sites.filter((s) => s.category !== NSFW_CATEGORY)
 	);
+	let categories = $derived(siteCategories(nsfwFiltered));
+	let targetSites = $derived(nsfwFiltered.filter((s) => !excluded.includes(s.category)));
+	let elapsed = $derived(startedAt ? (finishedAt || now) - startedAt : 0);
 
 	async function loadSites() {
 		loadingSites = true;
@@ -64,19 +97,56 @@
 		}
 	}
 
-	onMount(loadSites);
-	onDestroy(() => controller?.abort());
+	onMount(() => {
+		try {
+			showImages = localStorage.getItem(IMAGES_KEY) === '1';
+		} catch {
+			// Blocked storage: pictures stay off.
+		}
+		loadSites();
+	});
+	onDestroy(() => {
+		controller?.abort();
+		clearInterval(ticker);
+	});
+
+	/** @param {boolean} value */
+	function setShowImages(value) {
+		showImages = value;
+		try {
+			localStorage.setItem(IMAGES_KEY, value ? '1' : '0');
+		} catch {
+			// The choice lasts until the page is closed.
+		}
+	}
+
+	/** @param {string} id */
+	function toggleCategory(id) {
+		excluded = excluded.includes(id) ? excluded.filter((c) => c !== id) : [...excluded, id];
+	}
 
 	/** @param {string} value */
 	async function scan(value) {
-		const { value: username, error: invalid } = normalizeUsername(value);
+		if (value.includes(VARIANT_MARKER)) {
+			error = t('username.variantsHint');
+			return;
+		}
+		const { value: username, error: invalid, fromUrl } = normalizeUsername(value);
 		if (invalid) {
 			error = invalid;
 			return;
 		}
+		if (!targetSites.length) {
+			error = t('username.categoriesEmpty');
+			return;
+		}
+		fromUrlNote = fromUrl ? t('username.fromUrl', { value: username }) : '';
+		if (fromUrl) input = username;
 		cancel();
 		results = [];
 		scannedName = username;
+		startedAt = Date.now();
+		finishedAt = 0;
 		scanSites = targetSites.map((site) => ({ ...site }));
 		total = scanSites.length;
 		await runSites(scanSites);
@@ -89,6 +159,10 @@
 		controller = current;
 		error = '';
 		scanning = true;
+		finishedAt = 0;
+		now = Date.now();
+		clearInterval(ticker);
+		ticker = setInterval(() => (now = Date.now()), 500);
 		const record = (result) => {
 			if (controller === current && !current.signal.aborted)
 				results = replaceResult(results, result);
@@ -138,7 +212,21 @@
 		if (controller === current) {
 			scanning = false;
 			controller = null;
+			stopTimer();
 		}
+	}
+
+	function stopTimer() {
+		clearInterval(ticker);
+		ticker = undefined;
+		if (startedAt && !finishedAt) finishedAt = Date.now();
+	}
+
+	/** @param {string} handle */
+	function scanLead(handle) {
+		input = handle;
+		scan(handle);
+		if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
 	}
 
 	const buildReport = () =>
@@ -148,6 +236,7 @@
 		controller?.abort();
 		controller = null;
 		scanning = false;
+		stopTimer();
 	}
 </script>
 
@@ -168,10 +257,53 @@
 		busy={scanning || loadingSites || backendDown}
 		onsubmit={scan}
 	/>
+	{#if variants.length > 1}
+		<div class="chips" role="group" aria-label={t('username.variantsLabel')}>
+			<span class="hint">{t('username.variantsHint')}</span>
+			{#each variants as variant (variant)}
+				<button type="button" class="chip" disabled={scanning} onclick={() => scanLead(variant)}
+					>{variant}</button
+				>
+			{/each}
+		</div>
+	{/if}
 	<label class="option">
 		<input type="checkbox" bind:checked={includeNsfw} disabled={scanning} />
 		{t('username.includeNsfw')}
 	</label>
+	{#if categories.length > 1}
+		<details class="categories">
+			<summary
+				>{t('username.categoriesLabel')} ({categories.length -
+					excluded.filter((id) => categories.some((c) => c.id === id))
+						.length}/{categories.length})</summary
+			>
+			<div class="chips">
+				<button type="button" class="chip" disabled={scanning} onclick={() => (excluded = [])}
+					>{t('username.categoriesAll')}</button
+				>
+				<button
+					type="button"
+					class="chip"
+					disabled={scanning}
+					onclick={() => (excluded = categories.map((c) => c.id))}
+					>{t('username.categoriesNone')}</button
+				>
+				{#each categories as category (category.id)}
+					<label class="chip check">
+						<input
+							type="checkbox"
+							checked={!excluded.includes(category.id)}
+							disabled={scanning}
+							onchange={() => toggleCategory(category.id)}
+						/>
+						{category.label} <span>{category.count}</span>
+					</label>
+				{/each}
+			</div>
+		</details>
+	{/if}
+	{#if fromUrlNote}<p>{fromUrlNote}</p>{/if}
 
 	{#if backendDown}
 		<div class="notice" role="alert">
@@ -223,19 +355,84 @@
 		<ProgressBar value={results.length / total} label={t('username.sitesChecked')} />
 		<p aria-live="polite">
 			{t('username.progress', { done: results.length, total })}{scanning ? '…' : '.'}
+			<span class="stats"
+				>· {t('username.foundCount', { count: counts.found ?? 0 })} · {t('username.elapsed', {
+					time: formatElapsed(elapsed)
+				})}</span
+			>
 		</p>
 
 		<p class="hint">{t('username.sessionHint')}</p>
 		<UsernameStatusFilters {counts} bind:selected />
 
-		{#if groups.length}
-			<div class="groups">
-				{#each groups as group (group.category)}
-					<UsernameResultGroup {group} />
+		<div class="view-options">
+			<div class="chips" role="radiogroup" aria-label={t('username.sortLabel')}>
+				{#each ['relevance', 'category'] as mode (mode)}
+					<button
+						type="button"
+						class="chip"
+						role="radio"
+						aria-checked={sortMode === mode}
+						onclick={() => (sortMode = /** @type {'category' | 'relevance'} */ (mode))}
+						>{t(`username.sort.${mode}`)}</button
+					>
 				{/each}
+			</div>
+			<label class="option" title={t('username.showImagesHint')}>
+				<input
+					type="checkbox"
+					checked={showImages}
+					onchange={(e) => setShowImages(e.currentTarget.checked)}
+				/>
+				{t('username.showImages')}
+			</label>
+		</div>
+		{#if showImages}<p class="hint">{t('username.showImagesHint')}</p>{/if}
+
+		{#if sortMode === 'relevance' ? relevant.length : groups.length}
+			<div class="groups">
+				{#if sortMode === 'relevance'}
+					<UsernameResultGroup
+						{showImages}
+						group={{
+							category: 'relevance',
+							label: t('username.relevanceHeading'),
+							results: relevant
+						}}
+					/>
+				{:else}
+					{#each groups as group (group.category)}
+						<UsernameResultGroup {group} {showImages} />
+					{/each}
+				{/if}
 			</div>
 		{:else}
 			<p>{scanning ? t('username.noResultsYet') : t('username.noResults')}</p>
+		{/if}
+
+		{#if leads.length}
+			<section class="leads" aria-labelledby="leads-heading">
+				<h3 id="leads-heading">{t('username.leadsTitle')}</h3>
+				<p class="hint">{t('username.leadsHint')}</p>
+				<ul>
+					{#each leads as lead (lead.handle)}
+						<li>
+							<button
+								type="button"
+								class="chip"
+								disabled={scanning}
+								aria-label={t('username.leadsScan', { handle: lead.handle })}
+								onclick={() => scanLead(lead.handle)}>{lead.handle}</button
+							>
+							<span>{t('username.leadsFrom', { sites: lead.sites.join(', ') })}</span>
+						</li>
+					{/each}
+				</ul>
+			</section>
+		{/if}
+
+		{#if found.length}
+			<UsernameRemoval username={scannedName} results={found} />
 		{/if}
 	</section>
 {/if}
@@ -256,6 +453,13 @@
 			target="_blank"
 			rel="noopener noreferrer">CC BY-SA 4.0</a
 		>{t('common.period')}
+	</p>
+	<p>
+		{t('username.creditsSherlockBefore')}
+		<a href="https://github.com/sherlock-project/sherlock" target="_blank" rel="noopener noreferrer"
+			>Sherlock</a
+		>
+		{t('username.creditsSherlockAfter')}
 	</p>
 </section>
 
@@ -359,6 +563,86 @@
 	.notice button {
 		border-color: var(--color-text-muted);
 		color: var(--color-text);
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.2rem 0.6rem;
+		background: transparent;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		color: var(--color-text-dim);
+		font-size: 0.8rem;
+		cursor: pointer;
+	}
+
+	.chip:hover:not(:disabled),
+	.chip[aria-checked='true'] {
+		border-color: var(--color-text);
+		color: var(--color-text);
+	}
+
+	.chip.check span {
+		color: var(--color-text-muted);
+	}
+
+	.chip input {
+		accent-color: var(--color-text);
+	}
+
+	.categories summary {
+		cursor: pointer;
+		font-size: 0.85rem;
+		color: var(--color-text-dim);
+		margin-bottom: 0.5rem;
+	}
+
+	.hint {
+		color: var(--color-text-muted);
+		font-size: 0.8rem;
+	}
+
+	.stats {
+		color: var(--color-text-dim);
+	}
+
+	.view-options {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		align-items: center;
+	}
+
+	.leads h3 {
+		margin: 0 0 0.25rem;
+		font-size: 1rem;
+	}
+
+	.leads ul {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.leads li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		align-items: center;
+		font-size: 0.8rem;
+		color: var(--color-text-muted);
 	}
 
 	.groups {

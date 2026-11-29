@@ -2,15 +2,47 @@
 // Username Analyzer (/username).
 export default {
 	en: {
+		removalTitle: 'Erasure request (GDPR art. 17)',
+		removalHint:
+			'If one of these accounts is yours, send this text to the site to ask for the account and its data to be deleted. Fill in your name and contact details.',
+		removalAccount: 'Account',
+		removalLanguage: 'Language',
+		foundOnly: 'Found accounts',
+		'category.italy': 'Italian forums & wikis',
+		elapsed: 'Elapsed {time}',
+		foundCount: { one: '{count} account found', other: '{count} accounts found' },
+		sortLabel: 'Order found accounts',
+		'sort.category': 'By category',
+		'sort.relevance': 'By relevance',
+		relevanceHeading: 'Found accounts, main platforms first',
+		showImages: 'Show profile pictures',
+		showImagesHint: 'Pictures are loaded from the sites themselves, which can see your IP address.',
+		categoriesLabel: 'Categories to scan',
+		categoriesAll: 'All',
+		categoriesNone: 'None',
+		categoriesEmpty: 'Select at least one category.',
+		variantsHint: '{?} is replaced by nothing, _, - and . : pick the variant to scan.',
+		variantsLabel: 'Variants',
+		fromUrl: 'Read “{value}” from the pasted address.',
+		leadsTitle: 'Leads from the bios',
+		leadsHint:
+			'Handles mentioned in the names and bios of the found profiles. Shared details can suggest a connection: verify it before treating accounts as the same person.',
+		leadsFrom: 'mentioned on {sites}',
+		leadsScan: 'Scan {handle}',
+		creditsSherlockBefore: 'More sites and rules from',
+		creditsSherlockAfter:
+			'by the Sherlock Project, MIT license. Italian forums and wikis are a TRACE//PUNK addition.',
+		'report.preview': 'Preview',
+		'report.source': 'Rules',
 		resume: 'Resume ({count} remaining)',
 		retryFailed: 'Retry errors / unknown ({count})',
 		sessionHint:
 			'Resume and retry use the original username and site selection. Results stay only on this page; reloading clears them. Each selected site needs another check.',
 		'report.paused': 'Scan stopped before all selected sites were checked.',
 		metaDescription:
-			'Check whether a username exists on hundreds of websites and social networks, using the WhatsMyName site list.',
+			'Check whether a username exists on hundreds of websites and social networks, using the WhatsMyName and Sherlock site lists.',
 		description:
-			'Check whether a username is registered on hundreds of websites, social networks and forums. Each site is checked by the TRACE//PUNK backend using the WhatsMyName detection rules.',
+			'Check whether a username is registered on hundreds of websites, social networks and forums, including Italian forums and wikis. Each site is checked by the TRACE//PUNK backend using the WhatsMyName and Sherlock detection rules. Paste a profile URL to start from its handle.',
 		heading: 'Username',
 		inputLabel: 'Username',
 		placeholder: 'e.g. torvalds',
@@ -73,15 +105,48 @@ export default {
 		'category.video': 'Video'
 	},
 	it: {
+		removalTitle: 'Richiesta di cancellazione (art. 17 GDPR)',
+		removalHint:
+			'Se uno di questi account è tuo, manda questo testo al sito per chiedere la cancellazione dell’account e dei dati collegati. Completa nome e recapito.',
+		removalAccount: 'Account',
+		removalLanguage: 'Lingua',
+		foundOnly: 'Account trovati',
+		'category.italy': 'Forum e wiki italiani',
+		elapsed: 'Tempo {time}',
+		foundCount: { one: '{count} account trovato', other: '{count} account trovati' },
+		sortLabel: 'Ordina gli account trovati',
+		'sort.category': 'Per categoria',
+		'sort.relevance': 'Per rilevanza',
+		relevanceHeading: 'Account trovati, piattaforme principali in testa',
+		showImages: 'Mostra le foto profilo',
+		showImagesHint:
+			'Le immagini vengono caricate direttamente dai siti, che vedono il tuo indirizzo IP.',
+		categoriesLabel: 'Categorie da scansionare',
+		categoriesAll: 'Tutte',
+		categoriesNone: 'Nessuna',
+		categoriesEmpty: 'Seleziona almeno una categoria.',
+		variantsHint: '{?} viene sostituito con niente, _, - e . : scegli la variante da scansionare.',
+		variantsLabel: 'Varianti',
+		fromUrl: 'Letto “{value}” dall’indirizzo incollato.',
+		leadsTitle: 'Piste dalle bio',
+		leadsHint:
+			'Nickname citati nei nomi e nelle bio dei profili trovati. Dettagli in comune possono suggerire un collegamento: verificalo prima di considerare gli account della stessa persona.',
+		leadsFrom: 'citato su {sites}',
+		leadsScan: 'Scansiona {handle}',
+		creditsSherlockBefore: 'Altri siti e regole da',
+		creditsSherlockAfter:
+			'del Sherlock Project, licenza MIT. Forum e wiki italiani sono un’aggiunta di TRACE//PUNK.',
+		'report.preview': 'Anteprima',
+		'report.source': 'Regole',
 		resume: 'Riprendi ({count} rimanenti)',
 		retryFailed: 'Riprova errori / incerti ({count})',
 		sessionHint:
 			'Ripresa e nuovi tentativi usano username e siti della scansione originale. I risultati restano solo in questa pagina: ricaricandola si perdono. Ogni sito selezionato richiede un nuovo controllo.',
 		'report.paused': 'Scansione interrotta prima di controllare tutti i siti selezionati.',
 		metaDescription:
-			'Controlla se uno username esiste su centinaia di siti web e social network, usando la lista di siti WhatsMyName.',
+			'Controlla se uno username esiste su centinaia di siti web e social network, usando le liste di siti WhatsMyName e Sherlock.',
 		description:
-			'Controlla se uno username è registrato su centinaia di siti web, social network e forum. Ogni sito viene controllato dal backend di TRACE//PUNK con le regole di rilevamento di WhatsMyName.',
+			'Controlla se uno username è registrato su centinaia di siti web, social network e forum, compresi forum e wiki italiani. Ogni sito viene controllato dal backend di TRACE//PUNK con le regole di rilevamento di WhatsMyName e Sherlock. Puoi anche incollare l’indirizzo di un profilo.',
 		heading: 'Username',
 		inputLabel: 'Username',
 		placeholder: 'es. torvalds',
@@ -148,15 +213,48 @@ export default {
 		'category.video': 'Video'
 	},
 	fr: {
+		removalTitle: 'Demande d’effacement (art. 17 RGPD)',
+		removalHint:
+			'Si l’un de ces comptes vous appartient, envoyez ce texte au site pour demander la suppression du compte et des données associées. Complétez vos nom et coordonnées.',
+		removalAccount: 'Compte',
+		removalLanguage: 'Langue',
+		foundOnly: 'Comptes trouvés',
+		'category.italy': 'Forums et wikis italiens',
+		elapsed: 'Durée {time}',
+		foundCount: { one: '{count} compte trouvé', other: '{count} comptes trouvés' },
+		sortLabel: 'Trier les comptes trouvés',
+		'sort.category': 'Par catégorie',
+		'sort.relevance': 'Par pertinence',
+		relevanceHeading: 'Comptes trouvés, grandes plateformes en premier',
+		showImages: 'Afficher les photos de profil',
+		showImagesHint:
+			'Les images sont chargées depuis les sites eux-mêmes, qui voient votre adresse IP.',
+		categoriesLabel: 'Catégories à analyser',
+		categoriesAll: 'Toutes',
+		categoriesNone: 'Aucune',
+		categoriesEmpty: 'Sélectionnez au moins une catégorie.',
+		variantsHint: '{?} est remplacé par rien, _, - et . : choisissez la variante à analyser.',
+		variantsLabel: 'Variantes',
+		fromUrl: '« {value} » lu depuis l’adresse collée.',
+		leadsTitle: 'Pistes tirées des bios',
+		leadsHint:
+			'Pseudos cités dans les noms et bios des profils trouvés. Des détails communs peuvent suggérer un lien : vérifiez-le avant de considérer que les comptes appartiennent à la même personne.',
+		leadsFrom: 'cité sur {sites}',
+		leadsScan: 'Analyser {handle}',
+		creditsSherlockBefore: 'Sites et règles supplémentaires de',
+		creditsSherlockAfter:
+			'du Sherlock Project, licence MIT. Les forums et wikis italiens sont un ajout de TRACE//PUNK.',
+		'report.preview': 'Aperçu',
+		'report.source': 'Règles',
 		resume: 'Reprendre ({count} restants)',
 		retryFailed: 'Réessayer erreurs / inconnus ({count})',
 		sessionHint:
 			'La reprise utilise le pseudo et les sites d’origine. Résultats conservés uniquement sur cette page ; un rechargement les efface. Chaque site sélectionné nécessite une nouvelle vérification.',
 		'report.paused': 'Analyse arrêtée avant la vérification de tous les sites sélectionnés.',
 		metaDescription:
-			"Vérifiez si un nom d'utilisateur existe sur des centaines de sites web et réseaux sociaux, à l'aide de la liste de sites WhatsMyName.",
+			"Vérifiez si un nom d'utilisateur existe sur des centaines de sites web et réseaux sociaux, à l'aide des listes de sites WhatsMyName et Sherlock.",
 		description:
-			"Vérifiez si un nom d'utilisateur est enregistré sur des centaines de sites web, réseaux sociaux et forums. Chaque site est vérifié par le backend TRACE//PUNK avec les règles de détection de WhatsMyName.",
+			"Vérifiez si un nom d'utilisateur est enregistré sur des centaines de sites web, réseaux sociaux et forums, y compris des forums et wikis italiens. Chaque site est vérifié par le backend TRACE//PUNK avec les règles de détection de WhatsMyName et Sherlock. Vous pouvez aussi coller l’adresse d’un profil.",
 		heading: "Nom d'utilisateur",
 		inputLabel: "Nom d'utilisateur",
 		placeholder: 'ex. torvalds',
@@ -224,15 +322,48 @@ export default {
 		'category.video': 'Vidéo'
 	},
 	ja: {
+		removalTitle: '削除請求（GDPR 第17条）',
+		removalHint:
+			'これらのアカウントのいずれかがあなたのものであれば、この文面をサイトに送り、アカウントと関連データの削除を求めてください。氏名と連絡先を記入してください。',
+		removalAccount: 'アカウント',
+		removalLanguage: '言語',
+		foundOnly: '見つかったアカウント',
+		'category.italy': 'イタリアのフォーラム・Wiki',
+		elapsed: '経過 {time}',
+		foundCount: { other: '{count} 件のアカウントを発見' },
+		sortLabel: '見つかったアカウントの並び順',
+		'sort.category': 'カテゴリ順',
+		'sort.relevance': '関連度順',
+		relevanceHeading: '見つかったアカウント（主要プラットフォームを先頭に）',
+		showImages: 'プロフィール画像を表示',
+		showImagesHint: '画像は各サイトから直接読み込まれ、サイト側にあなたの IP アドレスが見えます。',
+		categoriesLabel: 'スキャンするカテゴリ',
+		categoriesAll: 'すべて',
+		categoriesNone: 'なし',
+		categoriesEmpty: 'カテゴリを 1 つ以上選択してください。',
+		variantsHint:
+			'{?} は「なし」「_」「-」「.」に置き換えられます。スキャンするバリエーションを選んでください。',
+		variantsLabel: 'バリエーション',
+		fromUrl: '貼り付けたアドレスから「{value}」を読み取りました。',
+		leadsTitle: 'プロフィール文からの手がかり',
+		leadsHint:
+			'見つかったプロフィールの名前や自己紹介に記載されたハンドルです。共通点は関連を示唆するだけなので、同一人物と判断する前に確認してください。',
+		leadsFrom: '{sites} に記載',
+		leadsScan: '{handle} をスキャン',
+		creditsSherlockBefore: '追加のサイトとルール:',
+		creditsSherlockAfter:
+			'（Sherlock Project、MIT ライセンス）。イタリアのフォーラムと Wiki は TRACE//PUNK による追加です。',
+		'report.preview': 'プレビュー',
+		'report.source': 'ルール',
 		resume: '再開（残り{count}件）',
 		retryFailed: 'エラー・不明を再試行（{count}件）',
 		sessionHint:
 			'再開と再試行は元のユーザー名とサイト選択を使用します。結果はこのページのみで保持され、再読み込みすると消えます。各サイトで再度確認が必要です。',
 		'report.paused': '選択したすべてのサイトを確認する前にスキャンを停止しました。',
 		metaDescription:
-			'WhatsMyName のサイト一覧を使い、数百の Web サイトや SNS にユーザー名が存在するかを確認します。',
+			'WhatsMyName と Sherlock のサイト一覧を使い、数百の Web サイトや SNS にユーザー名が存在するかを確認します。',
 		description:
-			'数百の Web サイト、SNS、フォーラムにユーザー名が登録されているかを確認します。各サイトは WhatsMyName の検出ルールに従って TRACE//PUNK のバックエンドが確認します。',
+			'数百の Web サイト、SNS、フォーラム（イタリアのフォーラムや Wiki を含む）にユーザー名が登録されているかを確認します。各サイトは WhatsMyName と Sherlock の検出ルールに従って TRACE//PUNK のバックエンドが確認します。プロフィールの URL を貼り付けることもできます。',
 		heading: 'ユーザー名',
 		inputLabel: 'ユーザー名',
 		placeholder: '例: torvalds',
