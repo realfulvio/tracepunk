@@ -30,8 +30,9 @@ export default {
 		leadsFrom: 'mentioned on {sites}',
 		leadsScan: 'Scan {handle}',
 		creditsSherlockBefore: 'More sites and rules from',
-		creditsSherlockAfter:
-			'by the Sherlock Project, MIT license. Italian forums and wikis are a TRACE//PUNK addition.',
+		creditsSherlockAfter: 'by the Sherlock Project and',
+		creditsMaigretAfter:
+			'by Soxoj, both MIT license. Italian forums and wikis are a TRACE//PUNK addition.',
 		'report.preview': 'Preview',
 		'report.source': 'Rules',
 		resume: 'Resume ({count} remaining)',
@@ -40,9 +41,9 @@ export default {
 			'Resume and retry use the original username and site selection. Results stay only on this page; reloading clears them. Each selected site needs another check.',
 		'report.paused': 'Scan stopped before all selected sites were checked.',
 		metaDescription:
-			'Check whether a username exists on hundreds of websites and social networks, using the WhatsMyName and Sherlock site lists.',
+			'Check whether a username exists on hundreds of websites and social networks, using the WhatsMyName, Sherlock and Maigret site lists.',
 		description:
-			'Check whether a username is registered on hundreds of websites, social networks and forums, including Italian forums and wikis. Each site is checked by the TRACE//PUNK backend using the WhatsMyName and Sherlock detection rules. Paste a profile URL to start from its handle.',
+			'Check whether a username is registered on hundreds of websites, social networks and forums, including Italian forums and wikis. Each site is checked by the TRACE//PUNK backend using the WhatsMyName, Sherlock and Maigret detection rules. Paste a profile URL to start from its handle.',
 		heading: 'Username',
 		inputLabel: 'Username',
 		placeholder: 'e.g. torvalds',
@@ -134,8 +135,9 @@ export default {
 		leadsFrom: 'citato su {sites}',
 		leadsScan: 'Scansiona {handle}',
 		creditsSherlockBefore: 'Altri siti e regole da',
-		creditsSherlockAfter:
-			'del Sherlock Project, licenza MIT. Forum e wiki italiani sono un’aggiunta di TRACE//PUNK.',
+		creditsSherlockAfter: 'del Sherlock Project e',
+		creditsMaigretAfter:
+			'di Soxoj, entrambi con licenza MIT. Forum e wiki italiani sono un’aggiunta di TRACE//PUNK.',
 		'report.preview': 'Anteprima',
 		'report.source': 'Regole',
 		resume: 'Riprendi ({count} rimanenti)',
@@ -144,9 +146,9 @@ export default {
 			'Ripresa e nuovi tentativi usano username e siti della scansione originale. I risultati restano solo in questa pagina: ricaricandola si perdono. Ogni sito selezionato richiede un nuovo controllo.',
 		'report.paused': 'Scansione interrotta prima di controllare tutti i siti selezionati.',
 		metaDescription:
-			'Controlla se uno username esiste su centinaia di siti web e social network, usando le liste di siti WhatsMyName e Sherlock.',
+			'Controlla se uno username esiste su centinaia di siti web e social network, usando le liste di siti WhatsMyName, Sherlock e Maigret.',
 		description:
-			'Controlla se uno username è registrato su centinaia di siti web, social network e forum, compresi forum e wiki italiani. Ogni sito viene controllato dal backend di TRACE//PUNK con le regole di rilevamento di WhatsMyName e Sherlock. Puoi anche incollare l’indirizzo di un profilo.',
+			'Controlla se uno username è registrato su centinaia di siti web, social network e forum, compresi forum e wiki italiani. Ogni sito viene controllato dal backend di TRACE//PUNK con le regole di rilevamento di WhatsMyName, Sherlock e Maigret. Puoi anche incollare l’indirizzo di un profilo.',
 		heading: 'Username',
 		inputLabel: 'Username',
 		placeholder: 'es. torvalds',
@@ -242,8 +244,9 @@ export default {
 		leadsFrom: 'cité sur {sites}',
 		leadsScan: 'Analyser {handle}',
 		creditsSherlockBefore: 'Sites et règles supplémentaires de',
-		creditsSherlockAfter:
-			'du Sherlock Project, licence MIT. Les forums et wikis italiens sont un ajout de TRACE//PUNK.',
+		creditsSherlockAfter: 'du Sherlock Project et',
+		creditsMaigretAfter:
+			'de Soxoj, tous deux sous licence MIT. Les forums et wikis italiens sont un ajout de TRACE//PUNK.',
 		'report.preview': 'Aperçu',
 		'report.source': 'Règles',
 		resume: 'Reprendre ({count} restants)',
@@ -252,9 +255,9 @@ export default {
 			'La reprise utilise le pseudo et les sites d’origine. Résultats conservés uniquement sur cette page ; un rechargement les efface. Chaque site sélectionné nécessite une nouvelle vérification.',
 		'report.paused': 'Analyse arrêtée avant la vérification de tous les sites sélectionnés.',
 		metaDescription:
-			"Vérifiez si un nom d'utilisateur existe sur des centaines de sites web et réseaux sociaux, à l'aide des listes de sites WhatsMyName et Sherlock.",
+			"Vérifiez si un nom d'utilisateur existe sur des centaines de sites web et réseaux sociaux, à l'aide des listes de sites WhatsMyName, Sherlock et Maigret.",
 		description:
-			"Vérifiez si un nom d'utilisateur est enregistré sur des centaines de sites web, réseaux sociaux et forums, y compris des forums et wikis italiens. Chaque site est vérifié par le backend TRACE//PUNK avec les règles de détection de WhatsMyName et Sherlock. Vous pouvez aussi coller l’adresse d’un profil.",
+			"Vérifiez si un nom d'utilisateur est enregistré sur des centaines de sites web, réseaux sociaux et forums, y compris des forums et wikis italiens. Chaque site est vérifié par le backend TRACE//PUNK avec les règles de détection de WhatsMyName, Sherlock et Maigret. Vous pouvez aussi coller l’adresse d’un profil.",
 		heading: "Nom d'utilisateur",
 		inputLabel: "Nom d'utilisateur",
 		placeholder: 'ex. torvalds',
@@ -351,8 +354,9 @@ export default {
 		leadsFrom: '{sites} に記載',
 		leadsScan: '{handle} をスキャン',
 		creditsSherlockBefore: '追加のサイトとルール:',
-		creditsSherlockAfter:
-			'（Sherlock Project、MIT ライセンス）。イタリアのフォーラムと Wiki は TRACE//PUNK による追加です。',
+		creditsSherlockAfter: '（Sherlock Project）と',
+		creditsMaigretAfter:
+			'（Soxoj）、いずれも MIT ライセンス。イタリアのフォーラムと Wiki は TRACE//PUNK による追加です。',
 		'report.preview': 'プレビュー',
 		'report.source': 'ルール',
 		resume: '再開（残り{count}件）',
@@ -361,9 +365,9 @@ export default {
 			'再開と再試行は元のユーザー名とサイト選択を使用します。結果はこのページのみで保持され、再読み込みすると消えます。各サイトで再度確認が必要です。',
 		'report.paused': '選択したすべてのサイトを確認する前にスキャンを停止しました。',
 		metaDescription:
-			'WhatsMyName と Sherlock のサイト一覧を使い、数百の Web サイトや SNS にユーザー名が存在するかを確認します。',
+			'WhatsMyName、Sherlock、Maigret のサイト一覧を使い、数百の Web サイトや SNS にユーザー名が存在するかを確認します。',
 		description:
-			'数百の Web サイト、SNS、フォーラム（イタリアのフォーラムや Wiki を含む）にユーザー名が登録されているかを確認します。各サイトは WhatsMyName と Sherlock の検出ルールに従って TRACE//PUNK のバックエンドが確認します。プロフィールの URL を貼り付けることもできます。',
+			'数百の Web サイト、SNS、フォーラム（イタリアのフォーラムや Wiki を含む）にユーザー名が登録されているかを確認します。各サイトは WhatsMyName、Sherlock、Maigret の検出ルールに従って TRACE//PUNK のバックエンドが確認します。プロフィールの URL を貼り付けることもできます。',
 		heading: 'ユーザー名',
 		inputLabel: 'ユーザー名',
 		placeholder: '例: torvalds',
