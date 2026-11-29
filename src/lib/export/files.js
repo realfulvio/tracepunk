@@ -1,4 +1,5 @@
 import { toMarkdown } from './markdown.js';
+import { toCsv } from './csv.js';
 
 /** @typedef {import('./report.js').Report} Report */
 /** @typedef {{ fontBaseUrl: string }} RenderContext */
@@ -10,7 +11,7 @@ export function toJson(report) {
 
 /**
  * Export formats offered by ExportMenu, in menu order; the first one is the default.
- * @type {{ id: 'pdf' | 'markdown' | 'json', extension: string, mime: string, render: (report: Report, context: RenderContext) => Promise<string | Uint8Array> | string }[]}
+ * @type {{ id: 'pdf' | 'markdown' | 'json' | 'csv', extension: string, mime: string, render: (report: Report, context: RenderContext) => Promise<string | Uint8Array> | string }[]}
  */
 export const FORMATS = [
 	{
@@ -24,7 +25,8 @@ export const FORMATS = [
 		}
 	},
 	{ id: 'markdown', extension: 'md', mime: 'text/markdown;charset=utf-8', render: toMarkdown },
-	{ id: 'json', extension: 'json', mime: 'application/json;charset=utf-8', render: toJson }
+	{ id: 'json', extension: 'json', mime: 'application/json;charset=utf-8', render: toJson },
+	{ id: 'csv', extension: 'csv', mime: 'text/csv;charset=utf-8', render: toCsv }
 ];
 
 /** @param {string | null | undefined} id */

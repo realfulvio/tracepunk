@@ -93,8 +93,8 @@ describe('fontLoader', () => {
 });
 
 describe('FORMATS', () => {
-	it('offers PDF first, then Markdown and JSON', () => {
-		expect(FORMATS.map((format) => format.id)).toEqual(['pdf', 'markdown', 'json']);
+	it('offers PDF first, then Markdown, JSON and CSV', () => {
+		expect(FORMATS.map((format) => format.id)).toEqual(['pdf', 'markdown', 'json', 'csv']);
 		expect(findFormat('json').extension).toBe('json');
 		expect(findFormat('nope').id).toBe('pdf');
 		expect(findFormat(null).id).toBe('pdf');

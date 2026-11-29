@@ -92,6 +92,25 @@ const PASTE_SITES = [
 	{ id: 'pasteee', label: 'Paste.ee', site: 'site:paste.ee' }
 ];
 
+/** Large Italian forums and wikis, searched in the "Italian forums & wikis" category. */
+const ITALIAN_SITES = [
+	{ id: 'it-wikipedia', label: 'Wikipedia (it)', site: 'site:it.wikipedia.org' },
+	{ id: 'hwupgrade', label: 'Hardware Upgrade', site: 'site:hwupgrade.it/forum' },
+	{ id: 'tomshw', label: "Tom's Hardware Italia", site: 'site:forum.tomshw.it' },
+	{ id: 'html-it', label: 'HTML.it', site: 'site:forum.html.it' },
+	{ id: 'ubuntu-it', label: 'Ubuntu-it', site: 'site:forum.ubuntu-it.org' },
+	{ id: 'forum-italia', label: 'Forum Italia', site: 'site:forum.italia.it' },
+	{
+		id: 'forumfree',
+		label: 'ForumFree / ForumCommunity',
+		site: '(site:forumfree.it OR site:forumcommunity.net)'
+	},
+	{ id: 'matematicamente', label: 'Matematicamente', site: 'site:matematicamente.it/forum' },
+	{ id: 'quattroruote', label: 'Quattroruote', site: 'site:forum.quattroruote.it' },
+	{ id: 'alfemminile', label: 'alfemminile', site: 'site:alfemminile.com/forum' },
+	{ id: 'reddit-italy', label: 'Reddit r/italy', site: 'site:reddit.com/r/italy' }
+];
+
 /**
  * Dork categories, in display order. Each dork has an `id`, a `label`, the target
  * `types` it applies to and a `build(target, type)` function returning the query,
@@ -236,6 +255,32 @@ export const CATEGORIES = [
 			types: ALL,
 			build: (t) => `${site} ${t.exact}`
 		}))
+	},
+	{
+		id: 'italy',
+		get label() {
+			return translate('dorks.category.italy.label');
+		},
+		get description() {
+			return translate('dorks.category.italy.description');
+		},
+		dorks: [
+			{
+				id: 'it-forums',
+				get label() {
+					return translate('dorks.dork.itForums');
+				},
+				types: ['username', 'email', 'name', 'phone'],
+				build: (t) =>
+					`site:.it (inurl:forum OR inurl:viewtopic OR inurl:showthread OR inurl:threads) ${t.exact}`
+			},
+			...ITALIAN_SITES.map(({ id, label, site }) => ({
+				id,
+				label,
+				types: ['username', 'email', 'name', 'phone'],
+				build: (/** @type {{ exact: string }} */ t) => `${site} ${t.exact}`
+			}))
+		]
 	},
 	{
 		id: 'pastes',

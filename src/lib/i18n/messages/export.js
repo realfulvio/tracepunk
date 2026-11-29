@@ -1,6 +1,11 @@
 // Export menu and the labels written into exported reports.
 export default {
 	en: {
+		csv: 'CSV',
+		csvSection: 'Section',
+		csvBlock: 'Block',
+		csvRow: 'Row',
+		csvLink: 'Link',
 		heading: 'Export',
 		download: 'download {format}',
 		downloadLabel: 'Download the results as {format}',
@@ -24,6 +29,11 @@ export default {
 		value: 'Value'
 	},
 	it: {
+		csv: 'CSV',
+		csvSection: 'Sezione',
+		csvBlock: 'Blocco',
+		csvRow: 'Riga',
+		csvLink: 'Link',
 		heading: 'Esporta',
 		download: 'scarica {format}',
 		downloadLabel: 'Scarica i risultati in formato {format}',
@@ -47,6 +57,11 @@ export default {
 		value: 'Valore'
 	},
 	fr: {
+		csv: 'CSV',
+		csvSection: 'Section',
+		csvBlock: 'Bloc',
+		csvRow: 'Ligne',
+		csvLink: 'Lien',
 		heading: 'Exporter',
 		download: 'télécharger en {format}',
 		downloadLabel: 'Télécharger les résultats au format {format}',
@@ -70,6 +85,11 @@ export default {
 		value: 'Valeur'
 	},
 	ja: {
+		csv: 'CSV',
+		csvSection: 'セクション',
+		csvBlock: 'ブロック',
+		csvRow: '行',
+		csvLink: 'リンク',
 		heading: 'エクスポート',
 		download: '{format} をダウンロード',
 		downloadLabel: '結果を {format} でダウンロード',

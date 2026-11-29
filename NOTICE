@@ -19,6 +19,13 @@ backend/data/wmn-data.json comes from the WhatsMyName project
 Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0),
 not under the license of this project.
 
+backend/data/sherlock-data.json comes from the Sherlock Project
+(https://github.com/sherlock-project/sherlock), Copyright (c) 2019 Sherlock Project,
+licensed under the MIT License (static/licenses/sherlock.txt). Only the sites that
+WhatsMyName does not already cover are used.
+
+backend/data/italian-sites.json (Italian forums and wikis) was written for TRACE//PUNK.
+
 Third-party fonts
 -----------------
 static/fonts/ contains Noto Sans and a subset of Noto Sans JP, used to write the PDF

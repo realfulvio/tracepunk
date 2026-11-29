@@ -2,15 +2,15 @@
 	import UsernameResultRow from '$lib/components/UsernameResultRow.svelte';
 	import { t } from '$lib/i18n/i18n.svelte.js';
 
-	/** @type {{ group: { category: string, label: string, results: { site: string, name: string, status: string, url: string | null, http_status: number | null, reason: string, unreliable?: boolean }[] } }} */
-	let { group } = $props();
+	/** @type {{ showImages?: boolean, group: { category: string, label: string, results: { site: string, name: string, status: string, url: string | null, http_status: number | null, reason: string, unreliable?: boolean }[] } }} */
+	let { group, showImages = false } = $props();
 </script>
 
 <section aria-label={t('username.groupLabel', { category: group.label })}>
 	<h3>{group.label} <span>({group.results.length})</span></h3>
 	<ul>
 		{#each group.results as result (result.site)}
-			<UsernameResultRow {result} />
+			<UsernameResultRow {result} {showImages} />
 		{/each}
 	</ul>
 </section>

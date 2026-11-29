@@ -3,7 +3,9 @@ import { t } from '$lib/i18n/i18n.svelte.js';
 import { createReport, fields, section, table, text } from '$lib/export/report.js';
 import { STATUSES, groupByCategory, summarize } from './results.js';
 
-/** @typedef {{ site: string, name: string, category: string, status: string, url: string | null, unreliable?: boolean }} Result */
+/** @typedef {{ site: string, name: string, category: string, status: string, url: string | null, unreliable?: boolean, source?: string, preview?: { title: string | null, description: string | null, image: string | null } | null }} Result */
+
+const SOURCE_NAMES = { whatsmyname: 'WhatsMyName', sherlock: 'Sherlock', italia: 'TRACE//PUNK' };
 
 /**
  * Builds the exported report of the Username Analyzer page: status counts and the found
@@ -16,7 +18,9 @@ export function buildUsernameReport({ username, total, scanning, results }) {
 		group.results.map((result) => [
 			group.label,
 			result.unreliable ? `${result.name} *` : result.name,
-			result.url ? { text: result.url, href: result.url } : ''
+			result.url ? { text: result.url, href: result.url } : '',
+			[result.preview?.title, result.preview?.description].filter(Boolean).join(' — '),
+			SOURCE_NAMES[/** @type {keyof typeof SOURCE_NAMES} */ (result.source)] ?? 'WhatsMyName'
 		])
 	);
 
@@ -49,13 +53,15 @@ export function buildUsernameReport({ username, total, scanning, results }) {
 								[
 									t('username.report.category'),
 									t('username.report.site'),
-									t('username.report.profile')
+									t('username.report.profile'),
+									t('username.report.preview'),
+									t('username.report.source')
 								],
 								found
 							)
 						: text(t('username.report.noneFound'))
 				],
-				{ source: 'WhatsMyName', note: t('username.falsePositives') }
+				{ source: 'WhatsMyName, Sherlock, TRACE//PUNK', note: t('username.falsePositives') }
 			)
 		]
 	});
