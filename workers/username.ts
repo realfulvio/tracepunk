@@ -1,10 +1,12 @@
 /** Modified 2026 by realfulvio: Workers port of FreeOSINT-UI by kerlo (Kerlooo).
  * WhatsMyName data: Micah Hoffman and contributors, CC BY-SA 4.0.
  * Sherlock data: Sherlock Project, MIT (static/licenses/sherlock.txt).
+ * Maigret data: Soxoj and contributors, MIT (static/licenses/maigret.txt).
  */
 import data from '../backend/data/wmn-data.json';
 import sherlockData from '../backend/data/sherlock-data.json';
 import italianData from '../backend/data/italian-sites.json';
+import maigretData from '../backend/data/maigret-data.json';
 import { fetchText, HttpError } from './http';
 import { extractPreview } from './preview';
 
@@ -25,16 +27,21 @@ export interface Site {
 	strip_bad_char: string;
 	unreliable: boolean;
 	/** Catalogue the detection rules come from. */
-	source: 'whatsmyname' | 'sherlock' | 'italia';
-	/** Sherlock rules, used instead of the e_/m_ fields when source is 'sherlock'. */
+	source: 'whatsmyname' | 'sherlock' | 'maigret' | 'italia';
+	/** Sherlock or Maigret rules, used instead of the e_/m_ fields when present. */
 	sherlock?: SherlockRule;
 }
 export interface SherlockRule {
-	type: 'status_code' | 'message';
+	/** response_url: the site redirects away when the account is missing. */
+	type: 'status_code' | 'message' | 'response_url';
 	/** Status codes that mean "missing" on top of every non-2xx code. */
 	errorCodes: number[];
 	/** Any of these strings in the body means "missing" (message rules). */
 	errorMessages: string[];
+	/** Maigret: when set, one of these strings must be in the body for "found". */
+	presenceMessages?: string[];
+	/** Maigret: these strings mean the site refused to answer (login wall, captcha...). */
+	unknownMessages?: string[];
 	regex?: RegExp;
 }
 type RawSite = {
@@ -97,6 +104,10 @@ export type RawSherlockSite = {
 	request_payload?: unknown;
 	headers?: Record<string, string>;
 	isNSFW?: boolean;
+	/** Maigret extensions, written by scripts/update-maigret.js. */
+	presenceMsg?: string[];
+	unknownMsg?: string[];
+	italian?: boolean;
 };
 
 const hostOf = (template: string) => {
@@ -116,18 +127,22 @@ const slug = (name: string) =>
 		.replace(/^-|-$/g, '') || 'site';
 
 /**
- * Adds the Sherlock sites that WhatsMyName does not already cover (same host or same name),
- * translated to the shared Site shape. Rules that need redirects to be followed
- * (`response_url`) are skipped, because the Worker never follows redirects.
+ * Adds the Sherlock (or Maigret) sites that the catalogues before them do not already cover
+ * (same host or same name), translated to the shared Site shape. `response_url` rules work
+ * without following redirects: a redirect answer means the account is missing.
  */
-export function mergeSherlock(base: Site[], input: Record<string, RawSherlockSite>): Site[] {
+export function mergeSherlock(
+	base: Site[],
+	input: Record<string, RawSherlockSite>,
+	source: 'sherlock' | 'maigret' = 'sherlock'
+): Site[] {
 	const hosts = new Set(base.flatMap((s) => [hostOf(s.uri_check), hostOf(s.uri_pretty ?? '')]));
 	const names = new Set(base.map((s) => s.name.toLowerCase()));
 	const ids = new Set(base.map((s) => s.id));
 	const added: Site[] = [];
 	for (const [name, raw] of Object.entries(input)) {
 		if (!raw || typeof raw !== 'object' || typeof raw.url !== 'string') continue;
-		if (raw.errorType !== 'status_code' && raw.errorType !== 'message') continue;
+		if (!['status_code', 'message', 'response_url'].includes(raw.errorType)) continue;
 		const profile = raw.url.replaceAll('{}', '{account}');
 		const check = (raw.urlProbe ?? raw.url).replaceAll('{}', '{account}');
 		if (!/^https?:\/\//.test(check) || !/^https?:\/\//.test(profile)) continue;
@@ -143,11 +158,14 @@ export function mergeSherlock(base: Site[], input: Record<string, RawSherlockSit
 				regex = undefined; // Python-only syntax: let the site answer instead.
 			}
 		}
-		const messages = [raw.errorMsg ?? []].flat().filter((m) => typeof m === 'string' && m);
-		if (raw.errorType === 'message' && !messages.length) continue;
-		let id = `sherlock-${slug(name)}`,
+		const strings = (value: unknown) =>
+			[value ?? []].flat().filter((m): m is string => typeof m === 'string' && m !== '');
+		const messages = strings(raw.errorMsg);
+		const presence = strings(raw.presenceMsg);
+		if (raw.errorType === 'message' && !messages.length && !presence.length) continue;
+		let id = `${source}-${slug(name)}`,
 			n = 2;
-		while (ids.has(id)) id = `sherlock-${slug(name)}-${n++}`;
+		while (ids.has(id)) id = `${source}-${slug(name)}-${n++}`;
 		ids.add(id);
 		hosts.add(host);
 		const headers = { ...(raw.headers ?? {}) };
@@ -159,7 +177,7 @@ export function mergeSherlock(base: Site[], input: Record<string, RawSherlockSit
 		added.push({
 			id,
 			name,
-			category: raw.isNSFW ? 'xx NSFW xx' : 'misc',
+			category: raw.isNSFW ? 'xx NSFW xx' : raw.italian ? 'italy' : 'misc',
 			uri_check: check,
 			uri_pretty: profile,
 			post_body: body,
@@ -171,11 +189,13 @@ export function mergeSherlock(base: Site[], input: Record<string, RawSherlockSit
 			m_string: '',
 			strip_bad_char: '',
 			unreliable: false,
-			source: 'sherlock',
+			source,
 			sherlock: {
-				type: raw.errorType,
+				type: raw.errorType as SherlockRule['type'],
 				errorCodes: [raw.errorCode ?? []].flat().filter((c) => Number.isInteger(c)),
 				errorMessages: messages,
+				...(presence.length ? { presenceMessages: presence } : {}),
+				...(raw.unknownMsg?.length ? { unknownMessages: strings(raw.unknownMsg) } : {}),
 				regex
 			}
 		});
@@ -186,11 +206,15 @@ export function mergeSherlock(base: Site[], input: Record<string, RawSherlockSit
 const wmnIds = new Set<string>();
 export const sites = new Map(
 	mergeSherlock(
-		[
-			...parseSites(data as { sites: RawSite[] }, 'whatsmyname', wmnIds),
-			...parseSites(italianData as { sites: RawSite[] }, 'italia', wmnIds)
-		],
-		(sherlockData as unknown as { sites: Record<string, RawSherlockSite> }).sites
+		mergeSherlock(
+			[
+				...parseSites(data as { sites: RawSite[] }, 'whatsmyname', wmnIds),
+				...parseSites(italianData as { sites: RawSite[] }, 'italia', wmnIds)
+			],
+			(sherlockData as unknown as { sites: Record<string, RawSherlockSite> }).sites
+		),
+		(maigretData as unknown as { sites: Record<string, RawSherlockSite> }).sites,
+		'maigret'
 	).map((site) => [site.id, site])
 );
 export function siteRequest(site: Site, username: string) {
@@ -224,6 +248,16 @@ function detectSherlock(rule: SherlockRule, status: number, body: string): [stri
 		return ['unknown', `HTTP ${status}: blocked or rate limited by the site`];
 	if (rule.errorCodes.includes(status))
 		return ['not_found', `HTTP ${status} (listed as a missing-account code)`];
+	const refusal = rule.unknownMessages?.find((m) => body.includes(m));
+	if (refusal) return ['unknown', 'The site refused to answer (login wall or bot check).'];
+	if (rule.type === 'response_url') {
+		if (status >= 200 && status < 300) return ['found', `HTTP ${status} for the profile address`];
+		if (status >= 300 && status < 400)
+			return ['not_found', `HTTP ${status}: the site redirects away when the account is missing`];
+		if (status === 404 || status === 410)
+			return ['not_found', `HTTP ${status} (expected for missing accounts)`];
+		return ['unknown', `HTTP ${status} did not match the expected responses`];
+	}
 	if (rule.type === 'status_code') {
 		if (status >= 200 && status < 300) return ['found', `HTTP ${status} for the profile address`];
 		if ((status >= 300 && status < 400) || status === 404 || status === 410)
@@ -232,8 +266,13 @@ function detectSherlock(rule: SherlockRule, status: number, body: string): [stri
 	}
 	const marker = rule.errorMessages.find((m) => body.includes(m));
 	if (marker) return ['not_found', `HTTP ${status} and the 'not found' marker is present`];
-	if (status >= 200 && status < 300)
-		return ['found', `HTTP ${status} and no 'not found' marker in the page`];
+	if (status >= 200 && status < 300) {
+		if (!rule.presenceMessages)
+			return ['found', `HTTP ${status} and no 'not found' marker in the page`];
+		return rule.presenceMessages.some((m) => body.includes(m))
+			? ['found', `HTTP ${status} and the profile marker is present`]
+			: ['not_found', `HTTP ${status} but the profile marker is missing`];
+	}
 	if (status >= 300 && status < 400)
 		return ['unknown', `HTTP ${status}: the site redirected and redirects are not followed`];
 	return ['unknown', `HTTP ${status} did not match the expected responses`];
@@ -255,6 +294,12 @@ export async function handleUsername(url: URL): Promise<unknown> {
 					id: 'sherlock',
 					name: 'Sherlock',
 					url: 'https://github.com/sherlock-project/sherlock',
+					license: 'MIT'
+				},
+				{
+					id: 'maigret',
+					name: 'Maigret',
+					url: 'https://github.com/soxoj/maigret',
 					license: 'MIT'
 				},
 				{ id: 'italia', name: 'TRACE//PUNK Italia', url: null, license: null }

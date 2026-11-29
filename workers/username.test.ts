@@ -135,11 +135,12 @@ describe('Sherlock rules', () => {
 	});
 	const byName = (name: string) => merged.find((s) => s.name === name)!;
 
-	it('adds only sites not covered by WhatsMyName and skips redirect rules', () => {
+	it('adds only sites not covered by WhatsMyName, including redirect rules', () => {
 		expect(merged.map((s) => s.name)).toEqual([
 			'Example',
 			'Status',
 			'Message',
+			'Redirect',
 			'Python',
 			'Post',
 			'Adult'
@@ -179,12 +180,22 @@ describe('Sherlock rules', () => {
 		expect(detect(site, 403, 'Welcome')[0]).toBe('unknown');
 	});
 
+	it('detects redirect rules without following the redirect', () => {
+		const site = byName('Redirect');
+		expect(site.sherlock?.type).toBe('response_url');
+		expect(detect(site, 200, '')[0]).toBe('found');
+		expect(detect(site, 302, '')[0]).toBe('not_found');
+		expect(detect(site, 404, '')[0]).toBe('not_found');
+		expect(detect(site, 429, '')[0]).toBe('unknown');
+		expect(detect(site, 500, '')[0]).toBe('unknown');
+	});
+
 	it('bundles Sherlock and the Italian pack with credits', async () => {
 		const list = (await handleUsername(new URL('https://local/api/username/sites'))) as {
 			sources: { id: string; license: string | null }[];
 			sites: { id: string; source: string; category: string }[];
 		};
-		expect(list.sources.map((s) => s.id)).toEqual(['whatsmyname', 'sherlock', 'italia']);
+		expect(list.sources.map((s) => s.id)).toEqual(['whatsmyname', 'sherlock', 'maigret', 'italia']);
 		expect(list.sites.filter((s) => s.source === 'sherlock').length).toBeGreaterThan(150);
 		const italian = list.sites.filter((s) => s.source === 'italia');
 		expect(italian.length).toBeGreaterThanOrEqual(10);
@@ -202,6 +213,60 @@ describe('Sherlock rules', () => {
 			await handleUsername(new URL(`https://local/api/username/check?site=${id}&username=a.b`))
 		).toMatchObject({ status: 'not_found' });
 		expect(fetchText).not.toHaveBeenCalled();
+	});
+});
+
+describe('Maigret rules', () => {
+	const base = parseSites({ sites: [raw] });
+	const merged = mergeSherlock(
+		base,
+		{
+			Example: { url: 'https://example.com/{}', errorType: 'status_code' },
+			Both: {
+				url: 'https://both.test/{}',
+				errorType: 'message',
+				errorMsg: ['No such user'],
+				presenceMsg: ['profile-header'],
+				unknownMsg: ['Please log in']
+			},
+			Presence: { url: 'https://presence.test/{}', errorType: 'message', presenceMsg: ['"id":'] },
+			Forum: {
+				url: 'https://forum.test/u/{}',
+				errorType: 'response_url',
+				italian: true
+			}
+		},
+		'maigret'
+	);
+	const byName = (name: string) => merged.find((s) => s.name === name)!;
+
+	it('adds Maigret sites with their own source and ids', () => {
+		expect(merged.map((s) => s.name)).toEqual(['Example', 'Both', 'Presence', 'Forum']);
+		expect(byName('Both')).toMatchObject({ id: 'maigret-both', source: 'maigret' });
+		expect(byName('Forum').category).toBe('italy');
+	});
+
+	it('requires the profile marker and honours refusal markers', () => {
+		const site = byName('Both');
+		expect(detect(site, 200, '<div class="profile-header">')[0]).toBe('found');
+		expect(detect(site, 200, '<div class="profile-header">No such user')[0]).toBe('not_found');
+		expect(detect(site, 200, '<html>home page</html>')[0]).toBe('not_found');
+		expect(detect(site, 200, 'Please log in')[0]).toBe('unknown');
+		expect(detect(byName('Presence'), 200, '{"id": 3}')[0]).toBe('found');
+		expect(detect(byName('Presence'), 200, '{}')[0]).toBe('not_found');
+	});
+
+	it('bundles a Maigret subset without adult or dating sites', async () => {
+		const list = (await handleUsername(new URL('https://local/api/username/sites'))) as {
+			sites: { id: string; name: string; source: string; category: string }[];
+		};
+		const maigret = list.sites.filter((s) => s.source === 'maigret');
+		expect(maigret.length).toBeGreaterThan(200);
+		expect(maigret.some((s) => s.category === 'italy')).toBe(true);
+		expect(maigret.some((s) => /porn|sex|fetish|kink|bdsm|dating|escort/i.test(s.name))).toBe(
+			false
+		);
+		expect(list.sites.length).toBeGreaterThan(1100);
 	});
 });
 

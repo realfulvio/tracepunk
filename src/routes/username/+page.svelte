@@ -460,6 +460,8 @@
 			>Sherlock</a
 		>
 		{t('username.creditsSherlockAfter')}
+		<a href="https://github.com/soxoj/maigret" target="_blank" rel="noopener noreferrer">Maigret</a>
+		{t('username.creditsMaigretAfter')}
 	</p>
 </section>
 

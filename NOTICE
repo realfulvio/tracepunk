@@ -24,6 +24,11 @@ backend/data/sherlock-data.json comes from the Sherlock Project
 licensed under the MIT License (static/licenses/sherlock.txt). Only the sites that
 WhatsMyName does not already cover are used.
 
+backend/data/maigret-data.json is a converted subset of the Maigret site data
+(https://github.com/soxoj/maigret), Copyright (c) 2020-2026 Soxoj, licensed under the
+MIT License (static/licenses/maigret.txt). scripts/update-maigret.js rebuilds it; only
+the sites that WhatsMyName and Sherlock do not already cover are used.
+
 backend/data/italian-sites.json (Italian forums and wikis) was written for TRACE//PUNK.
 
 Third-party fonts

@@ -5,7 +5,12 @@ import { STATUSES, groupByCategory, summarize } from './results.js';
 
 /** @typedef {{ site: string, name: string, category: string, status: string, url: string | null, unreliable?: boolean, source?: string, preview?: { title: string | null, description: string | null, image: string | null } | null }} Result */
 
-const SOURCE_NAMES = { whatsmyname: 'WhatsMyName', sherlock: 'Sherlock', italia: 'TRACE//PUNK' };
+const SOURCE_NAMES = {
+	whatsmyname: 'WhatsMyName',
+	sherlock: 'Sherlock',
+	maigret: 'Maigret',
+	italia: 'TRACE//PUNK'
+};
 
 /**
  * Builds the exported report of the Username Analyzer page: status counts and the found
@@ -61,7 +66,10 @@ export function buildUsernameReport({ username, total, scanning, results }) {
 							)
 						: text(t('username.report.noneFound'))
 				],
-				{ source: 'WhatsMyName, Sherlock, TRACE//PUNK', note: t('username.falsePositives') }
+				{
+					source: 'WhatsMyName, Sherlock, Maigret, TRACE//PUNK',
+					note: t('username.falsePositives')
+				}
 			)
 		]
 	});

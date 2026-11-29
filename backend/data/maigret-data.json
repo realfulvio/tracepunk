@@ -1,0 +1,4602 @@
+{
+	"license": "Maigret site data, MIT License, Copyright (c) 2020-2026 Soxoj. Converted subset; see static/licenses/maigret.txt.",
+	"source": "https://github.com/soxoj/maigret/blob/main/maigret/resources/data.json",
+	"retrieved": "2026-11-29",
+	"sites": {
+		"Facebook": {
+			"url": "https://www.facebook.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"rsrcTags"
+			],
+			"presenceMsg": [
+				"first_name"
+			],
+			"regexCheck": "^[a-zA-Z0-9_\\.]{3,49}(?<!\\.com|\\.org|\\.net)$",
+			"headers": {
+				"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/74.0.3729.169 Safari/537.36"
+			}
+		},
+		"YouTube": {
+			"url": "https://www.youtube.com/@{}/about",
+			"errorType": "message",
+			"errorMsg": [
+				"404 Not Found"
+			],
+			"presenceMsg": [
+				"visitorData",
+				"userAgent"
+			],
+			"regexCheck": "^[^\\/]+$",
+			"headers": {
+				"User-Agent": "curl/8.6.0",
+				"Accept": "*/*"
+			}
+		},
+		"Twitter": {
+			"url": "https://twitter.com/{}",
+			"urlProbe": "https://twitter.com/i/api/graphql/ZRnOhhXPwue_JGILb9TNug/UserByScreenName?variables=%7B%22screen_name%22%3A%22{}%22%2C%22withHighlightedLabel%22%3Atrue%7D",
+			"errorType": "message",
+			"errorMsg": [
+				" not found"
+			],
+			"presenceMsg": [
+				"\"legacy\""
+			],
+			"unknownMsg": [
+				"Bad guest token"
+			],
+			"regexCheck": "^[a-zA-Z0-9_]{1,15}$",
+			"headers": {
+				"sec-ch-ua": "Google Chrome\";v=\"87\", \" Not;A Brand\";v=\"99\", \"Chromium\";v=\"87\"",
+				"authorization": "Bearer AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA",
+				"user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36",
+				"x-guest-token": "2061101045997080676"
+			}
+		},
+		"GitHub": {
+			"url": "https://github.com/{}",
+			"urlProbe": "https://api.github.com/users/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$"
+		},
+		"WordPressOrg": {
+			"url": "https://profiles.wordpress.org/{}/",
+			"errorType": "response_url"
+		},
+		"GooglePlayStore": {
+			"url": "https://play.google.com/store/apps/developer?id={}",
+			"errorType": "status_code"
+		},
+		"Wikipedia": {
+			"url": "https://en.wikipedia.org/wiki/User:{}",
+			"urlProbe": "https://en.wikipedia.org/w/api.php?action=query&format=json&list=users&ususers={}&usprop=cancreate&formatversion=2",
+			"errorType": "message",
+			"errorMsg": [
+				"\"missing\""
+			],
+			"presenceMsg": [
+				"\"userid\""
+			]
+		},
+		"Google Maps": {
+			"url": "https://www.google.com/maps/contrib/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"My Contributions to Google Maps"
+			],
+			"presenceMsg": [
+				"[\"Contributions by"
+			]
+		},
+		"Pinterest": {
+			"url": "https://www.pinterest.com/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"User not found."
+			],
+			"presenceMsg": [
+				"\"@type\":\"ProfilePage\""
+			]
+		},
+		"Vimeo": {
+			"url": "https://vimeo.com/{}",
+			"urlProbe": "https://api.vimeo.com/users/{}?fields=name%2Cgender%2Cbio%2Curi%2Clink%2Cbackground_video%2Clocation_details%2Cpictures%2Cverified%2Cmetadata.public_videos.total%2Cavailable_for_hire%2Ccan_work_remotely%2Cmetadata.connections.videos.total%2Cmetadata.connections.albums.total%2Cmetadata.connections.followers.total%2Cmetadata.connections.following.total%2Cmetadata.public_videos.total%2Cmetadata.connections.vimeo_experts.is_enrolled%2Ctotal_collection_count%2Ccreated_time%2Cprofile_preferences%2Cmembership%2Cclients%2Cskills%2Cproject_types%2Crates%2Ccategories%2Cis_expert%2Cprofile_discovery%2Cwebsites%2Ccontact_emails&fetch_user_profile=1",
+			"errorType": "status_code",
+			"headers": {
+				"Authorization": "jwt eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3ODAyNDE3NjAsInVzZXJfaWQiOm51bGwsImFwcF9pZCI6NTg0NzksInNjb3BlcyI6InB1YmxpYyIsInRlYW1fdXNlcl9pZCI6bnVsbCwianRpIjoiNDc0OGM5NmMtMmI4ZC00ZTAxLWJiYjgtMzE3MDdjMDc5NDBhIn0.7jVeU1C_lBBfveeo7wCdSgPAsiNEYFU7DNX81cuQZ4w"
+			}
+		},
+		"TikTok": {
+			"url": "https://www.tiktok.com/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"serverCode\":404"
+			],
+			"presenceMsg": [
+				"\"nickname\":"
+			],
+			"unknownMsg": [
+				"tiktok-verify-page"
+			],
+			"headers": {
+				"user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.88 Safari/537.36"
+			}
+		},
+		"Amazon": {
+			"url": "https://amazon.com/author/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Sorry! We couldn't find that page"
+			],
+			"presenceMsg": [
+				"authorName"
+			]
+		},
+		"Bit.ly": {
+			"url": "https://bit.ly/{}",
+			"errorType": "status_code"
+		},
+		"WordPress": {
+			"url": "https://{}.wordpress.com/",
+			"errorType": "response_url",
+			"regexCheck": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+		},
+		"Google Plus (archived)": {
+			"url": "https://web.archive.org/web/*/plus.google.com/{}*",
+			"urlProbe": "https://web.archive.org/web/timemap/?url=http%3A%2F%2Fplus.google.com%2F{}&matchType=prefix&collapse=urlkey&output=json&fl=original%2Cmimetype%2Ctimestamp%2Cendtimestamp%2Cgroupcount%2Cuniqcount&filter=!statuscode%3A%5B45%5D..&limit=100000&_=1624789582128",
+			"errorType": "message",
+			"errorMsg": [
+				"[]"
+			],
+			"presenceMsg": [
+				"original"
+			]
+		},
+		"Telegram": {
+			"url": "https://t.me/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<meta name=\"robots\" content=\"noindex, nofollow\">",
+				"<meta property=\"twitter:title\" content=\"Telegram: Contact"
+			],
+			"presenceMsg": [
+				"tgme_page_title"
+			],
+			"regexCheck": "^[a-zA-Z][a-zA-Z0-9_]{4,}$"
+		},
+		"Tumblr": {
+			"url": "https://www.tumblr.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Not found.",
+				":404,",
+				"userAgent"
+			],
+			"presenceMsg": [
+				"profile",
+				" title="
+			],
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Spotify": {
+			"url": "https://open.spotify.com/user/{}",
+			"urlProbe": "https://api.stats.fm/api/v1/users/{}",
+			"errorType": "status_code"
+		},
+		"Flickr": {
+			"url": "https://www.flickr.com/photos/{}",
+			"errorType": "status_code"
+		},
+		"Flickr Groups": {
+			"url": "https://www.flickr.com/groups/{}",
+			"errorType": "message",
+			"errorMsg": [
+				":404,",
+				"registryName",
+				"parentName",
+				"error-id",
+				"searchType"
+			],
+			"presenceMsg": [
+				"username",
+				"\tstyle=",
+				"og:title",
+				"\t title=",
+				"blastUserName"
+			]
+		},
+		"Medium": {
+			"url": "https://medium.com/@{}",
+			"urlProbe": "https://medium.com/feed/@{}",
+			"errorType": "status_code"
+		},
+		"SourceForge": {
+			"url": "https://sourceforge.net/u/{}/profile",
+			"errorType": "message",
+			"presenceMsg": [
+				"Personal Tools"
+			]
+		},
+		"VK": {
+			"url": "https://vk.com/{}",
+			"errorType": "status_code",
+			"regexCheck": "^(?!id\\d)[a-zA-Z0-9_]*$"
+		},
+		"VK (by id)": {
+			"url": "https://vk.com/id{}",
+			"errorType": "response_url",
+			"regexCheck": "^\\d+$"
+		},
+		"Launchpad": {
+			"url": "https://launchpad.net/~{}",
+			"errorType": "status_code"
+		},
+		"Issuu": {
+			"url": "https://issuu.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"NEXT_HTTP_ERROR_FALLBACK;404"
+			],
+			"presenceMsg": [
+				"\"displayName\":\""
+			],
+			"headers": {
+				"RSC": "1"
+			}
+		},
+		"linktr.ee": {
+			"url": "https://linktr.ee/{}",
+			"errorType": "status_code"
+		},
+		"Discord": {
+			"url": "https://discord.com",
+			"urlProbe": "https://discord.com/api/v9/unique-username/username-attempt-unauthed",
+			"errorType": "message",
+			"errorMsg": [
+				"{\"taken\":false}"
+			],
+			"presenceMsg": [
+				"{\"taken\":true}"
+			],
+			"unknownMsg": [
+				"The resource is being rate limited",
+				"You are being rate limited",
+				"rate_limited",
+				"BASE_TYPE_BAD_LENGTH",
+				"Must be between 2 and 32 in length",
+				"USERNAME_INVALID_CHARACTERS",
+				"USERNAME_INVALID_REPEATING_DOTS"
+			],
+			"regexCheck": "^(?!.*\\.\\.)[A-Za-z0-9_.]{2,32}$",
+			"request_method": "POST",
+			"request_payload": {
+				"username": "{username}"
+			},
+			"headers": {
+				"Content-Type": "application/json"
+			}
+		},
+		"Calendly": {
+			"url": "https://calendly.com/{}",
+			"urlProbe": "https://calendly.com/api/booking/profiles/{}",
+			"errorType": "status_code",
+			"errorMsg": [
+				"The page you are looking for could not be found"
+			],
+			"presenceMsg": [
+				"profile",
+				" User"
+			]
+		},
+		"GitLab": {
+			"url": "https://gitlab.com/{}",
+			"urlProbe": "https://gitlab.com/api/v4/users?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"[]"
+			],
+			"presenceMsg": [
+				"\"username\":"
+			]
+		},
+		"Twitch": {
+			"url": "https://twitchtracker.com/{}",
+			"urlProbe": "https://twitchtracker.com/{}",
+			"errorType": "status_code"
+		},
+		"Ebay": {
+			"url": "https://www.ebay.com/usr/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<svg role=\"img\" class=\"icon icon--attention-filled-small\""
+			],
+			"presenceMsg": [
+				"rel=\"canonical\" href=\"https://www.ebay.com/usr/"
+			],
+			"unknownMsg": [
+				"<title>Security Measure</title>"
+			],
+			"headers": {
+				"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:133.0) Gecko/20100101 Firefox/133.0",
+				"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+				"Accept-Language": "en-US,en;q=0.5",
+				"Accept-Encoding": "gzip, deflate, br, zstd",
+				"Connection": "keep-alive",
+				"Upgrade-Insecure-Requests": "1",
+				"Sec-Fetch-Dest": "document",
+				"Sec-Fetch-Mode": "navigate",
+				"Sec-Fetch-Site": "none",
+				"Sec-Fetch-User": "?1",
+				"Priority": "u=0, i",
+				"Pragma": "no-cache",
+				"Cache-Control": "no-cache",
+				"TE": "trailers"
+			}
+		},
+		"SlideShare": {
+			"url": "https://www.slideshare.net/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"blankProfile",
+				"username-available",
+				"robots",
+				"noindex,nofollow"
+			],
+			"presenceMsg": [
+				"user-name",
+				"pageInfo",
+				"listitem",
+				"strippedTitle"
+			]
+		},
+		"Behance": {
+			"url": "https://www.behance.net/{}",
+			"errorType": "status_code",
+			"headers": {
+				"User-Agent": "Curl"
+			}
+		},
+		"StackOverflow": {
+			"url": "https://stackoverflow.com/users/filter?search={}",
+			"urlProbe": "https://api.stackexchange.com/2.3/users?order=desc&sort=name&inname={}&site=stackoverflow",
+			"errorType": "message",
+			"errorMsg": [
+				"\"items\":[]"
+			],
+			"presenceMsg": [
+				"\"items\":[{"
+			]
+		},
+		"Bluesky": {
+			"url": "https://bsky.app/profile/{}.bsky.social",
+			"urlProbe": "https://public.api.bsky.app/xrpc/app.bsky.actor.getProfile?actor={}.bsky.social",
+			"errorType": "message",
+			"errorMsg": [
+				"Profile not found"
+			],
+			"presenceMsg": [
+				"\"did\""
+			]
+		},
+		"Substack": {
+			"url": "https://substack.com/@{}",
+			"urlProbe": "https://substack.com/api/v1/user/{}/public_profile",
+			"errorType": "status_code"
+		},
+		"Blogger": {
+			"url": "https://{}.blogspot.com",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+		},
+		"Blogger (by GAIA id)": {
+			"url": "https://www.blogger.com/profile/{}",
+			"errorType": "status_code",
+			"errorMsg": [
+				"/edit-profile.g"
+			],
+			"presenceMsg": [
+				"><head profile="
+			]
+		},
+		"CNET": {
+			"url": "https://www.cnet.com/profiles/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"Page Not Found"
+			],
+			"presenceMsg": [
+				"og:type\" content=\"profile\""
+			],
+			"headers": {
+				"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36"
+			}
+		},
+		"Wix": {
+			"url": "https://{}.wix.com",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"DailyMotion": {
+			"url": "https://www.dailymotion.com/{}",
+			"urlProbe": "https://api.dailymotion.com/user/{}?fields=id,username,screenname,description,avatar_720_url,cover_250_url,followers_total,following_total,videos_total,country,created_time,verified,url",
+			"errorType": "status_code"
+		},
+		"Imgur": {
+			"url": "https://imgur.com/user/{}",
+			"urlProbe": "https://api.imgur.com/account/v1/accounts/{}?client_id=546c25a59c58ad7&include=trophies%2Cmedallions",
+			"errorType": "response_url"
+		},
+		"Yelp (by id)": {
+			"url": "https://www.yelp.com/user_details?userid={}",
+			"errorType": "message",
+			"errorMsg": [
+				"error-page",
+				" page-status",
+				" error-wrap"
+			],
+			"presenceMsg": [
+				"Birthday",
+				"Username",
+				"First Name",
+				"Last Name",
+				"Email"
+			]
+		},
+		"ThemeForest": {
+			"url": "https://themeforest.net/user/{}",
+			"errorType": "status_code"
+		},
+		"Myspace": {
+			"url": "https://myspace.com/{}",
+			"errorType": "status_code"
+		},
+		"Google Scholar": {
+			"url": "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q={}&btnG=",
+			"errorType": "message",
+			"errorMsg": [
+				"did not match any articles",
+				"not match"
+			],
+			"presenceMsg": [
+				"class=\"gs_a\""
+			],
+			"unknownMsg": [
+				"Our systems have detected unusual traffic",
+				"/sorry/index"
+			]
+		},
+		"GoodReads": {
+			"url": "https://www.goodreads.com/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"og:type\" content=\"profile\""
+			]
+		},
+		"YandexReviews": {
+			"url": "https://reviews.yandex.ru/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Пользователь скрыл свою публичную страницу"
+			],
+			"presenceMsg": [
+				"content=\"Отзывы и оценки"
+			],
+			"headers": {
+				"user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Safari/537.36"
+			}
+		},
+		"YandexCollections API (by yandex_public_id)": {
+			"url": "https://yandex.ru/collections/api/users/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"cl-not-found-content__title"
+			],
+			"presenceMsg": [
+				"public_id"
+			],
+			"unknownMsg": [
+				"action=\"/checkcaptcha\" onsubmit"
+			],
+			"headers": {
+				"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/87.0.4280.141 Safari/537.36"
+			}
+		},
+		"YandexZnatoki": {
+			"url": "https://yandex.ru/q/profile/{}",
+			"errorType": "response_url"
+		},
+		"Dribbble": {
+			"url": "https://dribbble.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Whoops, that page is gone."
+			],
+			"regexCheck": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+		},
+		"OpenStreetMap": {
+			"url": "https://www.openstreetmap.org/user/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Xing": {
+			"url": "https://www.xing.com/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404 - Not Found | XING"
+			],
+			"presenceMsg": [
+				"og:type\" content=\"profile\"",
+				"data-qa=\"xing-id-container\""
+			],
+			"unknownMsg": [
+				"crate/login-"
+			]
+		},
+		"Gofundme": {
+			"url": "https://www.gofundme.com/f/{}",
+			"errorType": "status_code"
+		},
+		"Giphy": {
+			"url": "https://giphy.com/channel/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404 Not Found"
+			],
+			"presenceMsg": [
+				"Giphy",
+				"al:ios:app_name"
+			]
+		},
+		"Slack": {
+			"url": "https://{}.slack.com",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+		},
+		"BuzzFeed": {
+			"url": "https://buzzfeed.com/{}",
+			"errorType": "status_code"
+		},
+		"W3Schools": {
+			"url": "https://pathfinder-api.kai.w3spaces.com/public-profile-api/{}",
+			"errorType": "status_code"
+		},
+		"Naver": {
+			"url": "https://blog.naver.com/{}",
+			"errorType": "status_code"
+		},
+		"Disqus": {
+			"url": "https://disqus.com/{}",
+			"urlProbe": "https://disqus.com/api/3.0/users/details?user=username%3A{}&attach=userFlaggedUser&api_key=E8Uh5l5fHZ6gD8U3KycjAIAk46f68Zw7C6eW8WSjZvCLXebZ7p0r1yrYDrLilk2F",
+			"errorType": "status_code",
+			"errorMsg": [
+				"User matching query does not exist"
+			],
+			"presenceMsg": [
+				"https://disqus.com/api/users/"
+			],
+			"unknownMsg": [
+				"Invalid API key"
+			],
+			"regexCheck": "^[^/]+$"
+		},
+		"OK": {
+			"url": "https://ok.ru/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z][a-zA-Z0-9_.-]*$"
+		},
+		"Snapchat": {
+			"url": "https://www.snapchat.com/add/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-z][a-z-_.]{3,15}"
+		},
+		"Trello": {
+			"url": "https://trello.com/{}",
+			"urlProbe": "https://trello.com/1/Members/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"model not found"
+			]
+		},
+		"MixCloud": {
+			"url": "https://www.mixcloud.com/{}/",
+			"urlProbe": "https://api.mixcloud.com/{}/",
+			"errorType": "status_code"
+		},
+		"Slashdot": {
+			"url": "https://slashdot.org/~{}",
+			"errorType": "message",
+			"errorMsg": [
+				"user you requested does not exist"
+			],
+			"unknownMsg": [
+				"503 - Service Offline"
+			]
+		},
+		"NPM": {
+			"url": "https://www.npmjs.com/~{}",
+			"urlProbe": "https://registry.npmjs.org/-/v1/search?text=maintainer:{}&size=1",
+			"errorType": "message",
+			"errorMsg": [
+				"\"total\":0"
+			],
+			"presenceMsg": [
+				"\"objects\":[{"
+			]
+		},
+		"Steam": {
+			"url": "https://steamcommunity.com/id/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"The specified profile could not be found"
+			]
+		},
+		"Steam (by id)": {
+			"url": "https://steamcommunity.com/profiles/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"The specified profile could not be found"
+			]
+		},
+		"Steam (Group)": {
+			"url": "https://steamcommunity.com/groups/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"No group could be retrieved for the given URL"
+			]
+		},
+		"DigitalOcean": {
+			"url": "https://www.digitalocean.com/community/users/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"About.me": {
+			"url": "https://about.me/{}",
+			"errorType": "status_code"
+		},
+		"Instructables": {
+			"url": "https://www.instructables.com/member/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404: We're sorry, things break sometimes"
+			]
+		},
+		"Ameblo": {
+			"url": "https://ameblo.jp/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"THROW_NOT_FOUND_EXCEPTION"
+			],
+			"presenceMsg": [
+				"profile"
+			]
+		},
+		"HuggingFace": {
+			"url": "https://huggingface.co/{}",
+			"urlProbe": "https://huggingface.co/api/users/{}/overview",
+			"errorType": "status_code"
+		},
+		"Laracast": {
+			"url": "https://laracasts.com/@{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z0-9_-]{3,}$"
+		},
+		"Paypal": {
+			"url": "https://www.paypal.com/paypalme/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>PayPal.Me</title><meta name=\"twitt",
+				"<div class=\"row error404\""
+			],
+			"presenceMsg": [
+				"displayName",
+				"displayEmail"
+			]
+		},
+		"Itch.io": {
+			"url": "https://{}.itch.io/",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"BitBucket": {
+			"url": "https://bitbucket.org/{}/",
+			"urlProbe": "https://api.bitbucket.org/2.0/workspaces/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z0-9-_]{1,30}$"
+		},
+		"Gumroad": {
+			"url": "https://www.gumroad.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Page not found"
+			],
+			"presenceMsg": [
+				"title=\"Gumroad\""
+			],
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Douban": {
+			"url": "https://www.douban.com/people/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"返回首页"
+			],
+			"presenceMsg": [
+				"db-usr-profile"
+			]
+		},
+		"iStock": {
+			"url": "https://www.istockphoto.com/ru/portfolio/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"subheading"
+			],
+			"presenceMsg": [
+				"collectionName"
+			],
+			"unknownMsg": [
+				"recaptchaKey"
+			]
+		},
+		"500px": {
+			"url": "https://500px.com/p/{}",
+			"urlProbe": "https://api.500px.com/graphql?query=query%28%24username%3AString%21%29%7BuserByUsername%28username%3A%24username%29%7Bid%20legacyId%20username%20displayName%20firstName%20lastName%20registeredAt%20userProfile%7Bfirstname%20lastname%20about%20country%20city%20state%7DsocialMedia%7Bwebsite%20twitter%20facebook%20instagram%7D%7D%7D&variables=%7B%22username%22%3A%22{}%22%7D",
+			"errorType": "message",
+			"errorMsg": [
+				"\"userByUsername\":null"
+			],
+			"presenceMsg": [
+				"\"legacyId\":\""
+			]
+		},
+		"Pastebin": {
+			"url": "https://pastebin.com/u/{}",
+			"errorType": "response_url"
+		},
+		"HackerOne": {
+			"url": "https://hackerone.com/{}",
+			"errorType": "status_code"
+		},
+		"TradingView": {
+			"url": "https://www.tradingview.com/u/{}",
+			"errorType": "status_code"
+		},
+		"Jimdo": {
+			"url": "https://{}.jimdosite.com",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"YandexZenChannel": {
+			"url": "https://dzen.ru/channel/{}",
+			"errorType": "message",
+			"errorMsg": [
+				".zen-ui-page-404"
+			],
+			"presenceMsg": [
+				"zen_object_id"
+			],
+			"headers": {
+				"Cookie": "Session_id=noauth:1; yandex_login=; ys=c_chck.1; mda2_beacon=1; sso_status=sso.passport.yandex.ru:synchronized; _yasc=1; _ym_uid=1; _ym_d=1; _ym_isad=2; yandexuid=1"
+			}
+		},
+		"Rottentomatoes": {
+			"url": "https://www.rottentomatoes.com/critic/{}/movies",
+			"errorType": "status_code"
+		},
+		"Duolingo": {
+			"url": "https://www.duolingo.com/profile/{}",
+			"urlProbe": "https://www.duolingo.com/2017-06-30/users?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"{\"users\":[]}"
+			]
+		},
+		"kofi": {
+			"url": "https://ko-fi.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Make income from your art!",
+				"https://storage.ko-fi.com/cdn/og.png"
+			],
+			"unknownMsg": [
+				"Ko-fi's not available in your location"
+			],
+			"regexCheck": "^[^\\.]+$"
+		},
+		"IBM Video": {
+			"url": "https://video.ibm.com/{}",
+			"errorType": "status_code"
+		},
+		"Strava": {
+			"url": "https://www.strava.com/athletes/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"DEV Community": {
+			"url": "https://dev.to/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+		},
+		"ReverbNation": {
+			"url": "https://www.reverbnation.com/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"og:type\" content=\"band\""
+			],
+			"unknownMsg": [
+				"But your computer or network appears to be generating a lot of automated requests"
+			],
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Gitee": {
+			"url": "https://gitee.com/{}",
+			"errorType": "status_code"
+		},
+		"ImageShack": {
+			"url": "https://imageshack.com/user/{}",
+			"errorType": "response_url"
+		},
+		"LiveInternet": {
+			"url": "https://www.liveinternet.ru/users/{}/profile",
+			"errorType": "message",
+			"presenceMsg": [
+				"/foaf/"
+			],
+			"unknownMsg": [
+				"При выполнении запроса этой страницы произошла ошибка."
+			]
+		},
+		"ProductHunt": {
+			"url": "https://www.producthunt.com/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"We seem to have lost this page"
+			],
+			"presenceMsg": [
+				":{\"data\":{\"profile\":{\"__typename\""
+			]
+		},
+		"note": {
+			"url": "https://note.com/{}",
+			"errorType": "status_code"
+		},
+		"Flipboard": {
+			"url": "https://flipboard.com/@{}",
+			"errorType": "status_code",
+			"regexCheck": "^([a-zA-Z0-9_]){1,15}$"
+		},
+		"BuyMeACoffee": {
+			"url": "https://buymeacoff.ee/{}",
+			"urlProbe": "https://www.buymeacoffee.com/{}",
+			"errorType": "status_code"
+		},
+		"Pbase": {
+			"url": "https://pbase.com/{}/profile",
+			"errorType": "message",
+			"errorMsg": [
+				"Unknown Artist</title>"
+			]
+		},
+		"Packagist": {
+			"url": "https://packagist.org/packages/{}/",
+			"errorType": "response_url"
+		},
+		"Gitea": {
+			"url": "https://gitea.com/{}",
+			"errorType": "status_code"
+		},
+		"Geeksfor Geeks": {
+			"url": "https://www.geeksforgeeks.org/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>undefined   | GeeksforGeeks Profile"
+			],
+			"presenceMsg": [
+				"institute_name"
+			]
+		},
+		"Diigo": {
+			"url": "https://www.diigo.com/interact_api/load_profile_info?name={}",
+			"errorType": "message",
+			"errorMsg": [
+				"{}"
+			]
+		},
+		"Habr": {
+			"url": "https://habr.com/ru/users/{}/",
+			"errorType": "status_code"
+		},
+		"Codecanyon": {
+			"url": "https://codecanyon.net/user/{}",
+			"errorType": "status_code"
+		},
+		"Windy": {
+			"url": "https://community.windy.com/user/{}",
+			"errorType": "status_code"
+		},
+		"Minecraft": {
+			"url": "https://api.mojang.com/users/profiles/minecraft/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Couldn't find any profile with name"
+			],
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]{1,25}$"
+		},
+		"Codecademy": {
+			"url": "https://www.codecademy.com/profiles/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"This profile could not be found"
+			],
+			"presenceMsg": [
+				"Codecademy profile page for"
+			]
+		},
+		"HackerNoon": {
+			"url": "https://hackernoon.com/u/{}",
+			"urlProbe": "https://us-central1-hackernoon-app.cloudfunctions.net/profilesApi/?handle={}",
+			"errorType": "status_code"
+		},
+		"Kaggle": {
+			"url": "https://www.kaggle.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Kaggle: Your Home for Data Science"
+			],
+			"presenceMsg": [
+				" | Kaggle</title>"
+			],
+			"unknownMsg": [
+				"Checking your browser before accessing"
+			],
+			"headers": {
+				"User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:109.0) Gecko/20100101 Firefox/115.0"
+			}
+		},
+		"Instapaper": {
+			"url": "https://www.instapaper.com/p/{}",
+			"urlProbe": "https://www.instapaper.com/data/profile/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"\"is_private\":",
+				"\"is_own_profile\":"
+			]
+		},
+		"Wattpad": {
+			"url": "https://www.wattpad.com/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"userError-404"
+			]
+		},
+		"Speakerdeck": {
+			"url": "https://speakerdeck.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"User Not Found"
+			],
+			"regexCheck": "^[^\\.]+$"
+		},
+		"MyAnimeList": {
+			"url": "https://myanimelist.net/profile/{}",
+			"errorType": "status_code"
+		},
+		"Roblox": {
+			"url": "https://www.roblox.com/user.aspx?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"request-error"
+			],
+			"presenceMsg": [
+				"data-profile-type=\"User\""
+			]
+		},
+		"Flightradar24": {
+			"url": "https://my.flightradar24.com/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z0-9_]{3,20}$"
+		},
+		"TVTropes": {
+			"url": "https://tvtropes.org/pmwiki/pmwiki.php/Tropers/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Tistory": {
+			"url": "https://{}.tistory.com/",
+			"errorType": "status_code"
+		},
+		"GamesRadar": {
+			"url": "https://www.gamesradar.com/uk/author/{}/",
+			"errorType": "status_code"
+		},
+		"Gog": {
+			"url": "https://www.gog.com/u/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Geocaching": {
+			"url": "https://www.geocaching.com/p/?u={}",
+			"errorType": "status_code"
+		},
+		"Coub": {
+			"url": "https://coub.com/{}",
+			"errorType": "status_code"
+		},
+		"Keybase": {
+			"url": "https://keybase.io/{}",
+			"urlProbe": "https://keybase.io/_/api/1.0/user/lookup.json?usernames={}",
+			"errorType": "message",
+			"errorMsg": [
+				"them\":[null]",
+				"bad list value"
+			]
+		},
+		"Odysee": {
+			"url": "https://odysee.com/@{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"<link rel=\"canonical\" href=\"https://odysee.com/@"
+			]
+		},
+		"Hack MD": {
+			"url": "https://hackmd.io/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>404 Not Found - HackMD</title>"
+			],
+			"presenceMsg": [
+				" - HackMD</title>"
+			]
+		},
+		"Donorbox": {
+			"url": "https://donorbox.org/{}",
+			"errorType": "status_code"
+		},
+		"Replit": {
+			"url": "https://replit.com/@{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Steemit": {
+			"url": "https://steemit.com/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"NotFound__menu"
+			],
+			"presenceMsg": [
+				"profile",
+				" username"
+			]
+		},
+		"Venmo": {
+			"url": "https://venmo.com/{}",
+			"errorType": "status_code"
+		},
+		"iNaturalist": {
+			"url": "https://www.inaturalist.org/people/{}",
+			"urlProbe": "https://api.inaturalist.org/v1/users/{}",
+			"errorType": "status_code"
+		},
+		"LeetCode": {
+			"url": "https://leetcode.com/u/{}/",
+			"urlProbe": "https://leetcode.com/graphql/",
+			"errorType": "message",
+			"errorMsg": [
+				"\"matchedUser\":null"
+			],
+			"presenceMsg": [
+				"\"username\":"
+			],
+			"request_method": "POST",
+			"request_payload": {
+				"query": "{{ matchedUser(username: \"{username}\") {{ username profile {{ realName aboutMe userAvatar countryName company school ranking }} }} }}"
+			},
+			"headers": {
+				"Content-Type": "application/json"
+			}
+		},
+		"Teletype": {
+			"url": "https://teletype.in/@{}",
+			"errorType": "status_code"
+		},
+		"DailyKos": {
+			"url": "https://www.dailykos.com/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"bp-nouveau error404"
+			],
+			"presenceMsg": [
+				"bp-personal-tab"
+			]
+		},
+		"CTAN": {
+			"url": "https://ctan.org/author/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>CTAN: Not Found</title>"
+			],
+			"presenceMsg": [
+				"<title>CTAN: Contributor "
+			]
+		},
+		"Mix": {
+			"url": "https://mix.com/{}",
+			"errorType": "response_url"
+		},
+		"Chess": {
+			"url": "https://www.chess.com/member/{}",
+			"urlProbe": "https://api.chess.com/pub/player/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"error image",
+				"        <h1>404 Page not found</h1>",
+				"_404-header",
+				"_404-inner-container",
+				" no-nav ",
+				"not found."
+			],
+			"presenceMsg": [
+				"\"player_id\":",
+				"\"@id\":\"https://api.chess.com/pub/player/"
+			],
+			"headers": {
+				"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/89.0.4389.114 Safari/537.36"
+			}
+		},
+		"OpenCollective": {
+			"url": "https://opencollective.com/{}",
+			"errorType": "status_code"
+		},
+		"Slides": {
+			"url": "https://slides.com/{}",
+			"errorType": "status_code"
+		},
+		"Contently": {
+			"url": "https://{}.contently.com/",
+			"errorType": "response_url"
+		},
+		"MyMiniFactory": {
+			"url": "https://www.myminifactory.com/users/{}",
+			"errorType": "status_code"
+		},
+		"Imgflip": {
+			"url": "https://imgflip.com/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"\t\t<h1>404 Page Not Found</h1>\r",
+				"<title>404 Page Not Found</title>\r",
+				"info-page ibox",
+				"\t\t<p>Or maybe the <a href=",
+				"\t\t<p>Were you looking for the <a href="
+			],
+			"presenceMsg": [
+				"u-username",
+				"user-page",
+				"user-title",
+				"user-panel",
+				"user-joined"
+			]
+		},
+		"Couchsurfing": {
+			"url": "https://www.couchsurfing.com/people/{}",
+			"errorType": "status_code"
+		},
+		"Hackaday": {
+			"url": "https://hackaday.io/{}",
+			"errorType": "status_code"
+		},
+		"OpenSource": {
+			"url": "https://opensource.com/users/{}",
+			"errorType": "status_code"
+		},
+		"ItemFix": {
+			"url": "https://www.itemfix.com/c/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>ItemFix - Channel: </title>"
+			],
+			"presenceMsg": [
+				"user_token"
+			]
+		},
+		"Designs99": {
+			"url": "https://99designs.com/profiles/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"mobile-only"
+			],
+			"presenceMsg": [
+				"profileUrl"
+			]
+		},
+		"Kongregate": {
+			"url": "https://www.kongregate.com/accounts/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Sorry, no account with that name was found."
+			],
+			"regexCheck": "^[a-zA-Z][a-zA-Z0-9_-]*$"
+		},
+		"Freesound": {
+			"url": "https://freesound.org/people/{}/",
+			"errorType": "status_code"
+		},
+		"Periscope": {
+			"url": "https://www.pscp.tv/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"error-fill"
+			],
+			"presenceMsg": [
+				"profile",
+				"ProfileAuthor",
+				"ProfileUsername"
+			]
+		},
+		"Pikabu": {
+			"url": "https://pikabu.ru/@{}",
+			"errorType": "status_code"
+		},
+		"Lichess": {
+			"url": "https://lichess.org/@/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"page-small box box-pad page",
+				"><h1 class=",
+				">No such player</h1><div><p>This username doesn",
+				"})()</script></body></html>",
+				"IR0Cf7qpkpcOhvI9r03a0QbI"
+			],
+			"presenceMsg": [
+				"us_profile",
+				"og:title",
+				"profile-side",
+				" data-username=",
+				"og:site_name"
+			]
+		},
+		"Boosty": {
+			"url": "https://boosty.to/{}",
+			"urlProbe": "https://api.boosty.to/v1/blog/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"blog_not_found"
+			],
+			"presenceMsg": [
+				"\"id\":"
+			]
+		},
+		"Soup": {
+			"url": "https://www.soup.io/author/{}",
+			"errorType": "response_url"
+		},
+		"Hackster": {
+			"url": "https://www.hackster.io/{}",
+			"errorType": "status_code"
+		},
+		"Fur Affinity": {
+			"url": "https://www.furaffinity.net/gallery/{}",
+			"errorType": "message",
+			"errorMsg": [
+				">The username ",
+				" could not be found.</div>",
+				"standardpage",
+				"redirect-message",
+				"section-body alignleft"
+			],
+			"presenceMsg": [
+				"og:title",
+				"display:flex",
+				"user-title",
+				" /><i title=",
+				"Beach Day"
+			]
+		},
+		"Hashnode": {
+			"url": "https://hashnode.com/@{}",
+			"urlProbe": "https://gql.hashnode.com?query=%7Buser(username%3A%20%22{}%22)%20%7B%20name%20username%20%7D%7D",
+			"errorType": "message",
+			"errorMsg": [
+				"\"user\":null"
+			],
+			"presenceMsg": [
+				"\"username\""
+			]
+		},
+		"Carbonmade": {
+			"url": "https://{}.carbonmade.com",
+			"errorType": "response_url"
+		},
+		"Audiojungle": {
+			"url": "https://audiojungle.net/user/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z0-9_]+$"
+		},
+		"Untappd": {
+			"url": "https://untappd.com/user/{}",
+			"errorType": "status_code"
+		},
+		"eBaumsWorld": {
+			"url": "https://www.ebaumsworld.com/user/profile/{}",
+			"errorType": "status_code"
+		},
+		"Velog": {
+			"url": "https://velog.io/@{}/posts",
+			"errorType": "status_code"
+		},
+		"Tinkoff Invest": {
+			"url": "https://www.tbank.ru/invest/social/profile/{}/",
+			"errorType": "message",
+			"presenceMsg": [
+				"\"followersCount\""
+			]
+		},
+		"Minds": {
+			"url": "https://www.minds.com/{}",
+			"urlProbe": "https://www.minds.com/api/v1/channel/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"ChannelNotFoundException"
+			],
+			"presenceMsg": [
+				"\"status\":\"success\""
+			]
+		},
+		"steamdb.info": {
+			"url": "https://steamdb.info/calculator/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"error-page",
+				" Error 404"
+			],
+			"presenceMsg": [
+				"profileForm",
+				" player-name",
+				" progress",
+				"  data-not-game="
+			]
+		},
+		"domestika.org": {
+			"url": "https://www.domestika.org/{}",
+			"errorType": "status_code"
+		},
+		"Setlist": {
+			"url": "https://www.setlist.fm/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Sorry, the page you requested doesn't exist"
+			],
+			"presenceMsg": [
+				"s setlist.fm | setlist.fm</title>"
+			]
+		},
+		"Tweakers": {
+			"url": "https://tweakers.net/gallery/{}/",
+			"errorType": "status_code",
+			"headers": {
+				"Cookie": "authId=3cdda99c-9813-4d5c-8493-423459cf8679"
+			}
+		},
+		"Star Citizen": {
+			"url": "https://robertsspaceindustries.com/citizens/{}",
+			"errorType": "status_code"
+		},
+		"Star Citizens Community": {
+			"url": "https://robertsspaceindustries.com/community-hub/user/{}",
+			"errorType": "status_code"
+		},
+		"Noblogs": {
+			"url": "https://{}.noblogs.org/",
+			"errorType": "response_url"
+		},
+		"Namuwiki": {
+			"url": "https://namu.wiki/w/%EC%82%AC%EC%9A%A9%EC%9E%90:{}",
+			"errorType": "status_code"
+		},
+		"GaiaOnline": {
+			"url": "https://www.gaiaonline.com/profiles/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"No user ID specified or user does not exist!"
+			]
+		},
+		"Jigsawplanet": {
+			"url": "https://www.jigsawplanet.com/{}",
+			"errorType": "status_code"
+		},
+		"lnk.bio": {
+			"url": "https://lnk.bio/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Not Found - Lnk.Bio"
+			],
+			"presenceMsg": [
+				"data-username"
+			]
+		},
+		"Rutracker": {
+			"url": "https://rutracker.orgforum/profile.php?mode=viewprofile&u={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Пользователь не найден"
+			],
+			"presenceMsg": [
+				"Профиль пользователя"
+			]
+		},
+		"mssg.me": {
+			"url": "https://mssg.me/{}",
+			"errorType": "status_code"
+		},
+		"Kwork": {
+			"url": "https://kwork.ru/user/{}",
+			"errorType": "status_code"
+		},
+		"Memrise": {
+			"url": "https://www.memrise.com/user/{}/",
+			"errorType": "status_code"
+		},
+		"Americanthinker": {
+			"url": "https://www.americanthinker.com/author/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>American Thinker</title>"
+			],
+			"presenceMsg": [
+				"Articles:"
+			]
+		},
+		"Yummly": {
+			"url": "https://mapi.yummly.com/mapi/v19/user/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"profileName"
+			]
+		},
+		"RubyGems": {
+			"url": "https://rubygems.org/profiles/{}",
+			"errorType": "status_code"
+		},
+		"TheOdysseyOnline": {
+			"url": "https://www.theodysseyonline.com/user/@{}",
+			"errorType": "status_code"
+		},
+		"WebNode": {
+			"url": "https://{}.webnode.cz/",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Fotki": {
+			"url": "https://members.fotki.com/{}/about/",
+			"errorType": "message",
+			"errorMsg": [
+				"'404 - Member Not Found'"
+			],
+			"presenceMsg": [
+				"profile-cities",
+				"profile-friends",
+				"profile-aboutme",
+				"profile-country",
+				"user_profile_info"
+			],
+			"headers": {
+				"User-Agent": "curl/8.7.1"
+			}
+		},
+		"Armorgames": {
+			"url": "https://armorgames.com/user/{}",
+			"errorType": "response_url"
+		},
+		"Picsart": {
+			"url": "https://picsart.com/u/{}",
+			"urlProbe": "https://api.picsart.com/users/show/{}.json",
+			"errorType": "message",
+			"errorMsg": [
+				"user_not_found"
+			],
+			"presenceMsg": [
+				"\"status\":\"success\""
+			]
+		},
+		"Paltalk": {
+			"url": "https://www.paltalk.com/people/users/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"\"profileData\":{}"
+			],
+			"presenceMsg": [
+				"\"profileData\":{\"uid\""
+			]
+		},
+		"Ccm": {
+			"url": "https://ccm.net/profile/user/{}",
+			"errorType": "status_code"
+		},
+		"NICommunityForum": {
+			"url": "https://community.native-instruments.com/profile/{}",
+			"errorType": "status_code"
+		},
+		"VideoHive": {
+			"url": "https://videohive.net/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Page Not Found | VideoHive"
+			],
+			"presenceMsg": [
+				"user-info",
+				"user-info__badges"
+			]
+		},
+		"Proza.ru": {
+			"url": "https://www.proza.ru/avtor/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Автор не найден"
+			],
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Clubhouse": {
+			"url": "https://www.clubhouse.com/@{}",
+			"errorType": "status_code"
+		},
+		"Globalvoices": {
+			"url": "https://globalvoices.org/author/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"404 ERROR: PAGE NOT FOUND"
+			]
+		},
+		"Championat": {
+			"url": "https://www.championat.com/user/{}",
+			"errorType": "status_code"
+		},
+		"Wykop": {
+			"url": "https://www.wykop.pl/ludzie/{}/",
+			"errorType": "status_code"
+		},
+		"Warrior Forum": {
+			"url": "https://www.warriorforum.com/members/{}.html",
+			"errorType": "status_code"
+		},
+		"write.as": {
+			"url": "https://write.as/{}",
+			"errorType": "status_code"
+		},
+		"ResidentAdvisor": {
+			"url": "https://www.residentadvisor.net/profile/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"· Profile ⟋ RA</title>"
+			]
+		},
+		"Sporcle": {
+			"url": "https://www.sporcle.com/user/{}/people",
+			"errorType": "status_code"
+		},
+		"Coroflot": {
+			"url": "https://www.coroflot.com/{}",
+			"errorType": "status_code"
+		},
+		"are.na": {
+			"url": "https://www.are.na/{}",
+			"errorType": "status_code"
+		},
+		"LyricsTranslate": {
+			"url": "https://lyricstranslate.com/sco/translator/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Page not found | Lyrics Translate"
+			],
+			"presenceMsg": [
+				"profileid"
+			]
+		},
+		"Stihi.ru": {
+			"url": "https://www.stihi.ru/avtor/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Автор не найден"
+			],
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Rarible": {
+			"url": "https://rarible.com/{}",
+			"urlProbe": "https://rarible.com/marketplace/api/v4/urls/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Page Not Found"
+			],
+			"presenceMsg": [
+				"\"type\":\"USER\""
+			]
+		},
+		"Guru": {
+			"url": "https://www.guru.com/freelancers/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Guru.com - Page Not Found",
+				"Guru.com - Content Deleted"
+			],
+			"presenceMsg": [
+				"id=\"profileApp\""
+			]
+		},
+		"AllKPop": {
+			"url": "https://www.allkpop.com/profile/{}",
+			"errorType": "response_url"
+		},
+		"Aufeminin": {
+			"url": "https://www.aufeminin.com/profile/{}",
+			"errorType": "response_url"
+		},
+		"MirTesen": {
+			"url": "https://mirtesen.ru/people/{}/profile",
+			"errorType": "message",
+			"errorMsg": [
+				"По Вашему запросу ничего не найдено"
+			],
+			"presenceMsg": [
+				"<span>Люди</span>"
+			]
+		},
+		"Coderwall": {
+			"url": "https://coderwall.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404! Our feels when that url is used"
+			],
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Otzovik": {
+			"url": "https://otzovik.com/profile/{}",
+			"errorType": "status_code"
+		},
+		"Observable": {
+			"url": "https://observablehq.com/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Observable</title>"
+			],
+			"presenceMsg": [
+				"profile_email"
+			]
+		},
+		"Codementor": {
+			"url": "https://www.codementor.io/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Adapted from"
+			],
+			"presenceMsg": [
+				"<div class=\"title\">"
+			]
+		},
+		"Weedmaps": {
+			"url": "https://weedmaps.com/brands/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title data-next-head=\"\">Find Marijuana Dispensaries, Brands, Delivery, Deals"
+			],
+			"presenceMsg": [
+				"Explore Cannabis Brands"
+			]
+		},
+		"N4g": {
+			"url": "https://n4g.com/user/home/{}",
+			"errorType": "status_code"
+		},
+		"Listal": {
+			"url": "https://{}.listal.com/",
+			"errorType": "response_url"
+		},
+		"pixelfed.social": {
+			"url": "https://pixelfed.social/{}/",
+			"errorType": "status_code"
+		},
+		"FilmWeb": {
+			"url": "https://www.filmweb.pl/user/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"notabug.org": {
+			"url": "https://notabug.org/{}",
+			"urlProbe": "https://notabug.org/{}/followers",
+			"errorType": "status_code"
+		},
+		"NN.RU": {
+			"url": "https://{}.www.nn.ru/",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"telescope.ac": {
+			"url": "https://telescope.ac/{}",
+			"errorType": "message",
+			"errorMsg": [
+				">Not found</h1>"
+			],
+			"presenceMsg": [
+				"og:site_name",
+				"alternate",
+				"article",
+				"project",
+				"og:title"
+			]
+		},
+		"Mydramalist": {
+			"url": "https://www.mydramalist.com/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page was not found"
+			]
+		},
+		"MeetMe": {
+			"url": "https://www.meetme.com/{}",
+			"errorType": "response_url",
+			"unknownMsg": [
+				"fa fa-spinner fa-pulse loading-icon-lg"
+			]
+		},
+		"iRecommend.RU": {
+			"url": "https://irecommend.ru/users/{}",
+			"errorType": "status_code"
+		},
+		"Thechive": {
+			"url": "https://thechive.com/author/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Find something else."
+			],
+			"presenceMsg": [
+				"Posts By"
+			]
+		},
+		"Vivino": {
+			"url": "https://www.vivino.com/users/{}",
+			"urlProbe": "https://api.vivino.com/users/{}",
+			"errorType": "status_code"
+		},
+		"Goldderby": {
+			"url": "https://www.goldderby.com/members/{}/",
+			"errorType": "status_code"
+		},
+		"Acomics": {
+			"url": "https://acomics.ru/-{}",
+			"errorType": "status_code"
+		},
+		"Brusheezy": {
+			"url": "https://www.brusheezy.com/members/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"canonical\" href=\"https://www.brusheezy.com/members/"
+			]
+		},
+		"Akniga": {
+			"url": "https://akniga.org/profile/{}",
+			"errorType": "status_code"
+		},
+		"Codechef": {
+			"url": "https://www.codechef.com/users/{}",
+			"errorType": "response_url"
+		},
+		"iFunny": {
+			"url": "https://www.ifunny.co/user/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"subscribers"
+			]
+		},
+		"Advego": {
+			"url": "https://advego.com/profile/{}/author/",
+			"errorType": "status_code"
+		},
+		"Physicsforums": {
+			"url": "https://www.physicsforums.com/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The specified member cannot be found"
+			]
+		},
+		"Hot UKdeals": {
+			"url": "https://www.hotukdeals.com/profile/{}",
+			"errorType": "status_code"
+		},
+		"Overclockers": {
+			"url": "https://overclockers.ru/cpubase/user/{}",
+			"errorType": "status_code"
+		},
+		"picturepush.com": {
+			"url": "https://{}.picturepush.com/",
+			"errorType": "message",
+			"errorMsg": [
+				".stage img"
+			],
+			"presenceMsg": [
+				"loginname"
+			]
+		},
+		"Open Game Art": {
+			"url": "https://opengameart.org/users/{}",
+			"errorType": "status_code"
+		},
+		"Topcoder": {
+			"url": "https://profiles.topcoder.com/{}/",
+			"urlProbe": "https://api.topcoder.com/v6/members/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z0-9_.]+$"
+		},
+		"TryHackMe": {
+			"url": "https://tryhackme.com/p/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Found. Redirecting to /404"
+			],
+			"presenceMsg": [
+				"heatmap-user-activity"
+			]
+		},
+		"Dcinside": {
+			"url": "https://gallog.dcinside.com/{}",
+			"errorType": "status_code"
+		},
+		"Codewars": {
+			"url": "https://www.codewars.com/users/{}",
+			"errorType": "status_code"
+		},
+		"shor.by": {
+			"url": "https://shor.by/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"page-not-found"
+			],
+			"presenceMsg": [
+				"og:title"
+			]
+		},
+		"Tiendanube": {
+			"url": "https://{}.mitiendanube.com/",
+			"errorType": "status_code"
+		},
+		"Linuxfr": {
+			"url": "https://linuxfr.org/users/{}",
+			"errorType": "status_code"
+		},
+		"Ficwad": {
+			"url": "https://ficwad.com/a/{}/favorites/authors",
+			"errorType": "status_code"
+		},
+		"3dtoday": {
+			"url": "https://3dtoday.ru/blogs/{}",
+			"errorType": "response_url"
+		},
+		"gloria.tv": {
+			"url": "https://gloria.tv/{}",
+			"errorType": "status_code"
+		},
+		"Dealabs": {
+			"url": "https://www.dealabs.com/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"La page que vous essayez"
+			],
+			"regexCheck": "[a-z0-9]{4,16}"
+		},
+		"Lobsters": {
+			"url": "https://lobste.rs/u/{}",
+			"errorType": "status_code",
+			"regexCheck": "[A-Za-z0-9][A-Za-z0-9_-]{0,24}"
+		},
+		"Tripline": {
+			"url": "https://www.tripline.net/{}",
+			"errorType": "status_code"
+		},
+		"Wishlistr": {
+			"url": "https://www.wishlistr.com/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"Page Not Found"
+			]
+		},
+		"Pokecommunity": {
+			"url": "https://www.pokecommunity.com/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Notable members"
+			],
+			"presenceMsg": [
+				"template-member_view"
+			]
+		},
+		"mel.fm": {
+			"url": "https://mel.fm/blog/{}",
+			"errorType": "status_code"
+		},
+		"PatientsLikeMe": {
+			"url": "https://www.patientslikeme.com/members/{}",
+			"errorType": "response_url"
+		},
+		"DeepDreamGenerator": {
+			"url": "https://deepdreamgenerator.com/u/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Page not found"
+			],
+			"presenceMsg": [
+				"user-name",
+				"profile-cover",
+				"user-info"
+			]
+		},
+		"1x": {
+			"url": "https://1x.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"1x.com • In Pursuit of the Sublime",
+				" >404</div>"
+			],
+			"presenceMsg": [
+				" onload=",
+				"photos-feed",
+				"gallery-loadmore",
+				"lm_mode",
+				"create_exhibition_name"
+			]
+		},
+		"osu!": {
+			"url": "https://osu.ppy.sh/users/{}",
+			"errorType": "status_code"
+		},
+		"Datpiff": {
+			"url": "https://www.datpiff.com/profile/{}",
+			"errorType": "response_url"
+		},
+		"goodgame.ru": {
+			"url": "https://goodgame.ru/channel/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"not-found-wrap",
+				"images/404.gif"
+			],
+			"presenceMsg": [
+				"name",
+				"streamer_name",
+				"user",
+				" role=",
+				"streamer"
+			]
+		},
+		"many.link": {
+			"url": "https://many.link/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Couldn't find a profile"
+			],
+			"presenceMsg": [
+				"og:site_name"
+			]
+		},
+		"Spark": {
+			"url": "https://spark.ru/startup/{}",
+			"errorType": "status_code"
+		},
+		"Mydealz": {
+			"url": "https://www.mydealz.de/profile/{}",
+			"errorType": "status_code"
+		},
+		"Pling": {
+			"url": "https://www.pling.com/u/{}/",
+			"errorType": "status_code"
+		},
+		"sessionize.com": {
+			"url": "https://sessionize.com/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"Page Not Found</h3>"
+			],
+			"presenceMsg": [
+				"role=",
+				"filter"
+			]
+		},
+		"Filmow": {
+			"url": "https://filmow.com/usuario/{}",
+			"errorType": "status_code"
+		},
+		"FL.ru": {
+			"url": "https://www.fl.ru/users/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Страница не найдена"
+			],
+			"presenceMsg": [
+				"profile_header--info"
+			]
+		},
+		"YouPic": {
+			"url": "https://youpic.com/photographer/{}/",
+			"errorType": "status_code"
+		},
+		"Studfile": {
+			"url": "https://studfile.net/users/{}/",
+			"errorType": "response_url",
+			"regexCheck": "^[^-\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Infourok": {
+			"url": "https://infourok.ru/user/{}",
+			"errorType": "status_code"
+		},
+		"Illustrators": {
+			"url": "https://illustrators.ru/users/{}",
+			"errorType": "status_code"
+		},
+		"Hive Blog": {
+			"url": "https://hive.blog/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>User Not Found - Hive</title>",
+				"class=\"NotFound"
+			],
+			"presenceMsg": [
+				"class=\"UserProfile\""
+			]
+		},
+		"Iphones.ru": {
+			"url": "https://www.iphones.ru/iNotes/author/{}?profile=1",
+			"errorType": "status_code"
+		},
+		"ManifoldMarkets": {
+			"url": "https://manifold.markets/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404: Oops!",
+				"Less than 1% chance anything exists at this url."
+			],
+			"presenceMsg": [
+				">Comments</div>",
+				">Balance log</div>",
+				">Payments</div>",
+				"@<!-- -->{username}<!-- --> </span>"
+			]
+		},
+		"Spletnik": {
+			"url": "https://spletnik.ru/user/{}",
+			"errorType": "status_code"
+		},
+		"Steamidfinder": {
+			"url": "https://steamidfinder.com/lookup/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"could not be found."
+			],
+			"presenceMsg": [
+				"se our custom tools to build a Steam profile badge"
+			]
+		},
+		"Steamidfinder (by id)": {
+			"url": "https://steamidfinder.com/lookup/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"could not be found."
+			],
+			"presenceMsg": [
+				"se our custom tools to build a Steam profile badge"
+			]
+		},
+		"BabyBlog.ru": {
+			"url": "https://www.babyblog.ru/user/{}",
+			"errorType": "response_url"
+		},
+		"Mouthshut": {
+			"url": "https://www.mouthshut.com/{}",
+			"errorType": "response_url"
+		},
+		"clarity.fm": {
+			"url": "https://clarity.fm/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"On Demand Business Advice</title"
+			],
+			"presenceMsg": [
+				"user-profile-image"
+			]
+		},
+		"Soop": {
+			"url": "https://www.sooplive.co.kr/station/{}",
+			"urlProbe": "https://api-channel.sooplive.co.kr/v1.1/channel/{}/station",
+			"errorType": "status_code"
+		},
+		"LOR": {
+			"url": "https://www.linux.org.ru/people/{}/profile",
+			"errorType": "status_code"
+		},
+		"Weblancer": {
+			"url": "https://www.weblancer.net/users/{}/",
+			"errorType": "response_url"
+		},
+		"partnerkin.com": {
+			"url": "https://partnerkin.com/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title></title>"
+			],
+			"presenceMsg": [
+				"<title>Профиль"
+			]
+		},
+		"Pandia": {
+			"url": "https://pandia.ru/user/profile/{}",
+			"errorType": "status_code"
+		},
+		"fediverse.party": {
+			"url": "https://fediverse.party/en/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Fediverse.Party - explore federated networks</title>",
+				" error__page"
+			],
+			"presenceMsg": [
+				"mastodon-share",
+				"mastodon",
+				"socialhome",
+				"></label> <input name=",
+				"diaspora"
+			],
+			"regexCheck": "^[a-zA-Z0-9_]+$"
+		},
+		"3ddd": {
+			"url": "https://3ddd.ru/users/{}",
+			"errorType": "status_code"
+		},
+		"Publiclab": {
+			"url": "https://publiclab.org/profile/{}/",
+			"errorType": "response_url"
+		},
+		"smart-lab.ru": {
+			"url": "https://smart-lab.ru/profile/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>404"
+			]
+		},
+		"profi.ru": {
+			"url": "https://profi.ru/profile/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"page-404__paragraph"
+			],
+			"presenceMsg": [
+				"PROFILE",
+				"profiles",
+				"profileOIO",
+				"fullProfile",
+				"profileUGC2"
+			]
+		},
+		"EasyEDA": {
+			"url": "https://easyeda.com/{}/topics",
+			"errorType": "status_code"
+		},
+		"Myinstants": {
+			"url": "https://www.myinstants.com/profile/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"<h2>Page not found</h2>"
+			],
+			"presenceMsg": [
+				"user-profile-title"
+			]
+		},
+		"DonationsAlerts": {
+			"url": "https://www.donationalerts.com/r/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"/img/404.svg"
+			]
+		},
+		"Oper": {
+			"url": "https://www.oper.ru/visitors/info.php?t={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Нет такого пользователя"
+			]
+		},
+		"Mywed": {
+			"url": "https://mywed.com/ru/photographer/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Страница не найдена</title>"
+			],
+			"presenceMsg": [
+				"schema.org/Person"
+			]
+		},
+		"Ani World": {
+			"url": "https://aniworld.to/user/profil/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Dieses Profil ist nicht verfügbar"
+			]
+		},
+		"author.today": {
+			"url": "https://author.today/u/{}",
+			"errorType": "status_code"
+		},
+		"Atcoder": {
+			"url": "https://atcoder.jp/users/{}",
+			"errorType": "status_code"
+		},
+		"Rappad": {
+			"url": "https://www.rappad.co/users/{}",
+			"errorType": "status_code"
+		},
+		"Max": {
+			"url": "https://max.ru/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Не нашли чат по этой ссылке"
+			],
+			"presenceMsg": [
+				"channel:{title:\""
+			]
+		},
+		"Vjudge": {
+			"url": "https://VJudge.net/user/{}",
+			"errorType": "status_code"
+		},
+		"TheSimsResource": {
+			"url": "https://www.thesimsresource.com/members/{}/",
+			"errorType": "message",
+			"presenceMsg": [
+				"class=\"profile-avatar\""
+			],
+			"unknownMsg": [
+				"Just a moment",
+				"challenges.cloudflare.com"
+			]
+		},
+		"forum.ubuntu-it.org": {
+			"url": "https://forum.ubuntu-it.org/memberlist.php?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"No members found for this search criterion.",
+				"Не найдено ни одного пользователя по заданным критериям"
+			],
+			"presenceMsg": [
+				"You must be logged in to do that.",
+				"./memberlist.php?mode=viewprofile"
+			],
+			"unknownMsg": [
+				"Je moet geregistreerd en aangemeld zijn om toegang te hebben tot de ledenlijst."
+			],
+			"italian": true
+		},
+		"Vgtimes/Games": {
+			"url": "https://vgtimes.ru/games/{}/forum/",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Vgtimes": {
+			"url": "https://vgtimes.ru/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Пользователь с таким именем не найден"
+			],
+			"presenceMsg": [
+				"user_profile"
+			]
+		},
+		"Ariva": {
+			"url": "https://www.ariva.de/profil/{}",
+			"errorType": "status_code"
+		},
+		"Weburg": {
+			"url": "https://weburg.net/search?where=10&search=1&q={}",
+			"errorType": "message",
+			"presenceMsg": [
+				"search-item_type_persons"
+			]
+		},
+		"Typeracer": {
+			"url": "https://data.typeracer.com/pit/profile?user={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Profile Not Found"
+			]
+		},
+		"Libraries": {
+			"url": "https://libraries.io/github/{}/",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"devRant": {
+			"url": "https://devrant.com/users/{}",
+			"errorType": "response_url"
+		},
+		"Topmate": {
+			"url": "https://topmate.io/{}",
+			"errorType": "status_code"
+		},
+		"Windowsforum": {
+			"url": "https://windowsforum.com/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The specified member cannot be found"
+			]
+		},
+		"VLR": {
+			"url": "https://www.vlr.gg/user/{}",
+			"errorType": "status_code"
+		},
+		"Cent": {
+			"url": "https://beta.cent.co/@{}",
+			"urlProbe": "https://beta.cent.co/data/user/profile?userHandles={}",
+			"errorType": "message",
+			"errorMsg": [
+				"\"results\":[]"
+			],
+			"presenceMsg": [
+				"display_name"
+			]
+		},
+		"Pokemon Showdown": {
+			"url": "https://pokemonshowdown.com/users/{}",
+			"errorType": "status_code"
+		},
+		"Partyflock": {
+			"url": "https://partyflock.nl/user/{}",
+			"errorType": "status_code"
+		},
+		"MoiKrug": {
+			"url": "https://moikrug.ru/{}",
+			"errorType": "status_code"
+		},
+		"HackingWithSwift": {
+			"url": "https://www.hackingwithswift.com/users/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Users - Hacking with Swift</title>"
+			],
+			"regexCheck": "^[^\\.\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Trashbox.ru": {
+			"url": "https://trashbox.ru/users/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404 — Not found"
+			],
+			"regexCheck": "^[A-Za-z0-9_-]{3,16}$"
+		},
+		"Trisquel": {
+			"url": "https://trisquel.info/it/users/{}",
+			"errorType": "status_code"
+		},
+		"Suomi24": {
+			"url": "https://www.suomi24.fi/profiili/{}",
+			"errorType": "status_code"
+		},
+		"Radioscanner": {
+			"url": "https://radioscanner.ru/forum/index.php?posterName={}&action=search&searchGo=1",
+			"errorType": "message",
+			"errorMsg": [
+				"Ничего не найдено!"
+			],
+			"presenceMsg": [
+				"Найдено записей:"
+			],
+			"unknownMsg": [
+				"вы можете искать не чаще, чем раз в 10 секунд",
+				"Search is busy. Please retry in 5 seconds."
+			]
+		},
+		"Hoobly": {
+			"url": "https://www.hoobly.com/u/{}",
+			"errorType": "status_code"
+		},
+		"mynickname.com": {
+			"url": "https://mynickname.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<h1>Error 404: Page not found</h1>",
+				"Nickname , certificate for username ",
+				"btn green",
+				"mailto:info@mynickname.com",
+				">Register nickname</span></a></p>"
+			],
+			"presenceMsg": [
+				" title=",
+				"bold",
+				"title-line",
+				"codehtml",
+				"User offline"
+			]
+		},
+		"EuroFootball": {
+			"url": "https://www.euro-football.ru/user/{}",
+			"errorType": "response_url"
+		},
+		"SportsTracker": {
+			"url": "https://www.sports-tracker.com/view_profile/{}",
+			"urlProbe": "https://api.sports-tracker.com/apiserver/v1/user/name/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"\"code\":\"404\""
+			]
+		},
+		"Likee": {
+			"url": "https://likee.video/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"https://likee.video/@/"
+			],
+			"presenceMsg": [
+				"user_name"
+			]
+		},
+		"Crevado": {
+			"url": "https://{}.crevado.com",
+			"errorType": "status_code"
+		},
+		"Mylot": {
+			"url": "https://www.mylot.com/{}",
+			"errorType": "status_code"
+		},
+		"GuruShots": {
+			"url": "https://gurushots.com/{}/photos",
+			"errorType": "message",
+			"presenceMsg": [
+				"GS POINTS"
+			]
+		},
+		"SeoClerks": {
+			"url": "https://www.seoclerks.com/user/{}",
+			"errorType": "response_url"
+		},
+		"E621": {
+			"url": "https://e621.net/users/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>  Not Found"
+			],
+			"presenceMsg": [
+				"<title>  User"
+			]
+		},
+		"Monkeytype": {
+			"url": "https://monkeytype.com/profile/{}",
+			"urlProbe": "https://api.monkeytype.com/users/{}/profile",
+			"errorType": "status_code"
+		},
+		"Gingerbread": {
+			"url": "https://www.gingerbread.org.uk/members/{}/",
+			"errorType": "status_code",
+			"presenceMsg": [
+				"My Profile"
+			]
+		},
+		"CashMe": {
+			"url": "https://cash.me/${}",
+			"errorType": "status_code",
+			"unknownMsg": [
+				"Cash isn't available in your country yet."
+			]
+		},
+		"7dach": {
+			"url": "https://7dach.ru/profile/{}",
+			"errorType": "status_code"
+		},
+		"Dota2": {
+			"url": "https://dota2.ru/forum/search?type=user&keywords={}&sort_by=username",
+			"errorType": "message",
+			"errorMsg": [
+				"Результаты отсутствуют",
+				"Поиск временно отключен",
+				"<h2>Поиск временно отключен</h2>"
+			],
+			"presenceMsg": [
+				"<ul class=\"forum-section__list"
+			]
+		},
+		"Etxt": {
+			"url": "https://www.etxt.ru/{}.html",
+			"errorType": "status_code"
+		},
+		"d3": {
+			"url": "https://d3.ru/user/{}/posts",
+			"errorType": "status_code"
+		},
+		"Hotcopper": {
+			"url": "https://hotcopper.com.au/search/search?type=post&users={}",
+			"errorType": "message",
+			"errorMsg": [
+				"error-page",
+				"error-page home container",
+				"card-footer-item",
+				"><main id=",
+				"card-content"
+			],
+			"presenceMsg": [
+				"title-td",
+				"title is-1",
+				"pagination ",
+				"toggle",
+				"active "
+			]
+		},
+		"Shazoo": {
+			"url": "https://shazoo.ru/users/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"YouNow": {
+			"url": "https://www.younow.com/{}/",
+			"urlProbe": "https://api.younow.com/php/api/broadcast/info/user={}/",
+			"errorType": "message",
+			"errorMsg": [
+				"No users found"
+			]
+		},
+		"Intigriti": {
+			"url": "https://app.intigriti.com/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"We didn't find what you're looking for"
+			],
+			"presenceMsg": [
+				"avatar-container"
+			]
+		},
+		"Weasyl": {
+			"url": "https://www.weasyl.com/~{}",
+			"errorType": "status_code"
+		},
+		"Touristlink": {
+			"url": "https://www.touristlink.com/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Members across the World"
+			]
+		},
+		"Nick-name.ru": {
+			"url": "https://nick-name.ru/nickname/{}/",
+			"errorType": "status_code"
+		},
+		"Gvectors": {
+			"url": "https://gvectors.com/forum/profile/{}/",
+			"errorType": "status_code"
+		},
+		"Vsemayki": {
+			"url": "https://www.vsemayki.ru/designer/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404 Not Found"
+			]
+		},
+		"Clozemaster": {
+			"url": "https://www.clozemaster.com/players/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Oh no! Player not found"
+			]
+		},
+		"Nothing Community": {
+			"url": "https://nothing.community/u/{}",
+			"errorType": "status_code"
+		},
+		"Old-games": {
+			"url": "https://www.old-games.ru/forum/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Указанный пользователь не найден"
+			]
+		},
+		"Au": {
+			"url": "https://au.ru/user/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Пользователь не найден</title"
+			],
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"bitpapa.com": {
+			"url": "https://bitpapa.com/ru/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"/static/page-crash.svg"
+			],
+			"presenceMsg": [
+				"lbcUsername"
+			]
+		},
+		"Football": {
+			"url": "https://www.rusfootball.info/user/{}/",
+			"errorType": "message",
+			"presenceMsg": [
+				"class=\"userprofile\""
+			],
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"1001tracklists": {
+			"url": "https://www.1001tracklists.com/user/{}/index.html",
+			"errorType": "message",
+			"errorMsg": [
+				"Sorry, the requested user is not valid!"
+			],
+			"presenceMsg": [
+				"Info Page</title>"
+			]
+		},
+		"Hackthissite": {
+			"url": "https://www.hackthissite.org/user/view/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Cannot Retrieve Information For The Specified Username"
+			],
+			"regexCheck": "^[^\\.\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Forest": {
+			"url": "https://forest.ru/forum/user/{}/",
+			"errorType": "status_code"
+		},
+		"999.md": {
+			"url": "https://999.md/ru/profile/{}",
+			"errorType": "status_code"
+		},
+		"Kwejk": {
+			"url": "https://kwejk.pl/uzytkownik/{}#/tablica/",
+			"errorType": "status_code"
+		},
+		"Avizo": {
+			"url": "https://www.avizo.cz/{}/",
+			"errorType": "response_url"
+		},
+		"Pronouns.page": {
+			"url": "https://pronouns.page/@{}",
+			"errorType": "status_code"
+		},
+		"imgsrc.ru": {
+			"url": "https://imgsrc.ru/main/user.php?user={}",
+			"errorType": "response_url"
+		},
+		"Modx_pro": {
+			"url": "https://modx.pro/users/{}",
+			"errorType": "status_code"
+		},
+		"Listography": {
+			"url": "https://listography.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"No such user."
+			],
+			"unknownMsg": [
+				"An error has occurred."
+			],
+			"regexCheck": "^[^\\.\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Professionali": {
+			"url": "https://professionali.ru/~{}",
+			"errorType": "status_code"
+		},
+		"Kosmetista": {
+			"url": "https://kosmetista.ru/profile/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"Упс! Вот это поворот!"
+			],
+			"presenceMsg": [
+				"profile-content"
+			]
+		},
+		"Shikimori": {
+			"url": "https://shikimori.one/{}",
+			"errorType": "status_code"
+		},
+		"Chollometro": {
+			"url": "https://www.chollometro.com/profile/{}",
+			"errorType": "status_code"
+		},
+		"Sbazar.cz": {
+			"url": "https://www.sbazar.cz/{}",
+			"errorType": "status_code"
+		},
+		"Postila": {
+			"url": "https://postila.ru/{}",
+			"errorType": "status_code"
+		},
+		"Runitonce": {
+			"url": "https://www.runitonce.com/users/{}/",
+			"errorType": "response_url"
+		},
+		"Allhockey": {
+			"url": "https://allhockey.ru/blog/{}",
+			"errorType": "status_code"
+		},
+		"Pregame": {
+			"url": "https://pregame.com/members/{}",
+			"errorType": "response_url"
+		},
+		"Vapenews": {
+			"url": "https://vapenews.ru/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Ошибка 404"
+			],
+			"presenceMsg": [
+				"Личное"
+			]
+		},
+		"oshwlab.com": {
+			"url": "https://oshwlab.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<body>",
+				"error-wrap",
+				"error-part",
+				"btn-blue",
+				"  <title>error</title>"
+			],
+			"presenceMsg": [
+				"profile",
+				" style=",
+				" title=",
+				"Twitter",
+				"profile-header"
+			]
+		},
+		"Pr0gramm": {
+			"url": "https://pr0gramm.com/api/profile/info?name={}",
+			"errorType": "status_code"
+		},
+		"Stereo": {
+			"url": "https://stereo.ru/users/@{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Showme": {
+			"url": "https://www.showme.com/{}",
+			"errorType": "status_code"
+		},
+		"Lori": {
+			"url": "https://lori.ru/{}",
+			"errorType": "status_code"
+		},
+		"4stor": {
+			"url": "https://4stor.ru/user/{}",
+			"errorType": "status_code"
+		},
+		"Mamuli": {
+			"url": "https://mamuli.club/profile/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"user-profile"
+			]
+		},
+		"Snooth": {
+			"url": "https://www.snooth.com/author/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Page not found"
+			],
+			"presenceMsg": [
+				"content=\"https://www.snooth.com/author/"
+			]
+		},
+		"21buttons": {
+			"url": "https://www.21buttons.com/buttoner/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"not-found__main"
+			],
+			"presenceMsg": [
+				"profile-info"
+			]
+		},
+		"Bikepost": {
+			"url": "https://bikepost.ru/profile/{}",
+			"errorType": "status_code"
+		},
+		"Bobrdobr": {
+			"url": "https://bobrdobr.ru/people/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"Страница не найдена."
+			],
+			"presenceMsg": [
+				"Закладки пользователя"
+			]
+		},
+		"Blipfoto": {
+			"url": "https://www.blipfoto.com/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Your photo journal | Blipfoto</title>"
+			],
+			"presenceMsg": [
+				"biography",
+				"biography-full",
+				"profile-sidebar",
+				"profile-content",
+				"state"
+			],
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Hpc": {
+			"url": "https://hpc.ru/board/search.php?keywords=&terms=all&author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено."
+			]
+		},
+		"Pentester Lab": {
+			"url": "https://pentesterlab.com/profile/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[\\w]{4,30}$"
+		},
+		"Nitro Type": {
+			"url": "https://www.nitrotype.com/racer/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Nitro Type | Competitive Typing Game | Race Your Friends</title>"
+			]
+		},
+		"HSX": {
+			"url": "https://www.hsx.com/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"reg-container"
+			],
+			"presenceMsg": [
+				"profile-info"
+			]
+		},
+		"Tellonym.me": {
+			"url": "https://tellonym.me/{}",
+			"errorType": "status_code"
+		},
+		"Niketalk": {
+			"url": "https://niketalk.com/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The specified member cannot be found"
+			]
+		},
+		"SoylentNews": {
+			"url": "https://soylentnews.org/~{}",
+			"errorType": "message",
+			"errorMsg": [
+				"The user you requested does not exist, no matter how much you wish this might be the case."
+			],
+			"presenceMsg": [
+				"class=\"data_head\""
+			]
+		},
+		"Shophelp": {
+			"url": "https://shophelp.ru/profile/{}",
+			"errorType": "status_code"
+		},
+		"Promodescuentos": {
+			"url": "https://www.promodescuentos.com/profile/{}",
+			"errorType": "status_code"
+		},
+		"Proshkolu": {
+			"url": "https://proshkolu.ru/user/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"Пользователь не найден"
+			],
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Pepper PL": {
+			"url": "https://www.pepper.pl/profile/{}",
+			"errorType": "status_code"
+		},
+		"Avtomarket": {
+			"url": "https://avtomarket.ru/u/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"Такой пользователь не найден"
+			]
+		},
+		"Diskusjon.no": {
+			"url": "https://www.diskusjon.no",
+			"urlProbe": "https://www.diskusjon.no/?app=core&module=system&controller=ajax&do=usernameExists&input={}",
+			"errorType": "message",
+			"errorMsg": [
+				"{\"result\":\"ok\"}"
+			],
+			"regexCheck": "^[a-zA-Z0-9_.-]{3,40}$"
+		},
+		"2d-3d": {
+			"url": "https://www.2d-3d.ru/user/{}/",
+			"errorType": "status_code"
+		},
+		"nightbot": {
+			"url": "https://nightbot.tv/t/{}/commands",
+			"urlProbe": "https://api.nightbot.tv/1/channels/t/{}",
+			"errorType": "status_code"
+		},
+		"Truesteamachievements": {
+			"url": "https://truesteamachievements.com/gamer/{}",
+			"errorType": "status_code"
+		},
+		"Proglib": {
+			"url": "https://proglib.io/u/{}/posts",
+			"errorType": "status_code"
+		},
+		"Hudson Rock": {
+			"url": "https://cavalier.hudsonrock.com/api/json/v2/osint-tools/search-by-username?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"This username is not associated"
+			]
+		},
+		"hozpitality": {
+			"url": "https://www.hozpitality.com/{}/profile",
+			"errorType": "response_url",
+			"presenceMsg": [
+				"USERNAME"
+			]
+		},
+		"drupal.ru": {
+			"url": "https://drupal.ru/username/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Страница не найдена - 404"
+			],
+			"presenceMsg": [
+				"<ul class=\"tabs--primary\">"
+			]
+		},
+		"Spells8": {
+			"url": "https://forum.spells8.com/u/{}",
+			"errorType": "status_code"
+		},
+		"mywishboard.com": {
+			"url": "https://mywishboard.com/@{}",
+			"errorType": "message",
+			"errorMsg": [
+				"This page could not be found"
+			],
+			"presenceMsg": [
+				"profile-header",
+				" profile-header__col"
+			]
+		},
+		"CSSBattle": {
+			"url": "https://cssbattle.dev/player/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"\"player\":null"
+			],
+			"presenceMsg": [
+				"\"player\":{\"id\""
+			]
+		},
+		"ngl.link": {
+			"url": "https://ngl.link/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Could not find user"
+			],
+			"presenceMsg": [
+				"1"
+			]
+		},
+		"Crypto Hack": {
+			"url": "https://cryptohack.org/user/{}/",
+			"errorType": "response_url"
+		},
+		"Preisjaeger": {
+			"url": "https://www.preisjaeger.at/profile/{}",
+			"errorType": "status_code"
+		},
+		"House-Mixes.com": {
+			"url": "https://www.house-mixes.com/profile/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$"
+		},
+		"Poembook": {
+			"url": "https://poembook.ru/any?query={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Извините, по вашему запросу ничего не найдено! :("
+			],
+			"presenceMsg": [
+				"poembook.ru/profile/"
+			],
+			"regexCheck": "^[^\\.]+$"
+		},
+		"DonatePay": {
+			"url": "https://donatepay.ru/don/{}",
+			"errorType": "response_url"
+		},
+		"Gpodder": {
+			"url": "https://gpodder.net/user/{}",
+			"errorType": "status_code"
+		},
+		"Dissenter": {
+			"url": "https://dissenter.com/user/{}",
+			"errorType": "status_code"
+		},
+		"Autolada": {
+			"url": "https://www.autolada.ru/profile.php?mode=viewprofile&u={}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title> :: AUTOLADA.RU"
+			],
+			"presenceMsg": [
+				"postdetails"
+			]
+		},
+		"Planetaexcel": {
+			"url": "https://www.planetaexcel.ru/forum/index.php?PAGE_NAME=profile_view&UID={}",
+			"errorType": "status_code"
+		},
+		"Clapper": {
+			"url": "https://clapperapp.com/{}",
+			"errorType": "status_code"
+		},
+		"Queer": {
+			"url": "https://queer.pl/user/{}",
+			"errorType": "status_code"
+		},
+		"md": {
+			"url": "https://forum.md/ru/users/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404 - Not Found"
+			]
+		},
+		"TamTam": {
+			"url": "https://tamtam.chat/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Pv3WuoqzAb05NxqHCgZ29Z2jmQ"
+			],
+			"presenceMsg": [
+				"data-tsid=\"avatar\""
+			]
+		},
+		"Imood": {
+			"url": "https://www.imood.com/users/{}",
+			"errorType": "status_code"
+		},
+		"Pyha": {
+			"url": "https://pyha.ru/users/{}",
+			"errorType": "status_code"
+		},
+		"ForumKinopoisk": {
+			"url": "https://forumkinopoisk.ru/search/?q={}&type=core_members",
+			"errorType": "message",
+			"presenceMsg": [
+				"data-ips-hook=\"userPhotoWithUrl\""
+			]
+		},
+		"Kuharka": {
+			"url": "https://www.kuharka.ru/members/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Указанный пользователь не найден"
+			],
+			"regexCheck": "^[^\\.\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"Nixp": {
+			"url": "https://www.nixp.ru/user/{}",
+			"errorType": "status_code"
+		},
+		"Qbn": {
+			"url": "https://www.qbn.com/{}",
+			"errorType": "status_code"
+		},
+		"Warframe Market": {
+			"url": "https://warframe.market/profile/{}",
+			"urlProbe": "https://api.warframe.market/v2/user/{}",
+			"errorType": "status_code"
+		},
+		"homsk.com": {
+			"url": "https://homsk.com/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"404 - Not Found"
+			],
+			"presenceMsg": [
+				"profile-stat",
+				"profile-wrap",
+				"profile-main",
+				"profile-image",
+				"profile-splash"
+			]
+		},
+		"IssueHunt": {
+			"url": "https://issuehunt.io/u/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"The user does not exist."
+			],
+			"presenceMsg": [
+				"IssueHunt contributions in the past year"
+			]
+		},
+		"Realmeye-graveyard": {
+			"url": "https://www.realmeye.com/graveyard-of-player/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"player-not-found"
+			],
+			"presenceMsg": [
+				"entity-name"
+			],
+			"regexCheck": "^[a-zA-Z]+$"
+		},
+		"TurPravda": {
+			"url": "https://www.turpravda.com/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Title",
+				" Shortcut Icon",
+				" submit"
+			],
+			"presenceMsg": [
+				"email",
+				" name"
+			]
+		},
+		"Omoimot": {
+			"url": "https://omoimot.ru/users/{}",
+			"errorType": "status_code"
+		},
+		"Prodaman": {
+			"url": "https://prodaman.ru/{}",
+			"errorType": "response_url"
+		},
+		"hunting": {
+			"url": "https://www.hunting.ru/forum/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя."
+			]
+		},
+		"Newreporter": {
+			"url": "https://newreporter.org/author/{}/",
+			"errorType": "status_code"
+		},
+		"Cyber Defenders": {
+			"url": "https://cyberdefenders.org/p/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\/:*?\"<>|@]{3,50}$"
+		},
+		"Play.md": {
+			"url": "https://play.md/profile/{}",
+			"errorType": "response_url"
+		},
+		"Xbox Gamertag": {
+			"url": "https://xboxgamertag.com/search/{}",
+			"errorType": "status_code",
+			"unknownMsg": [
+				"Something went wrong",
+				"Why do I have to complete a CAPTCHA"
+			]
+		},
+		"Cad": {
+			"url": "https://cad.ru/ru/forum/index.php?PAGE_NAME=profile_view&UID={}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Форум</title>"
+			]
+		},
+		"Pychess": {
+			"url": "https://www.pychess.org/@/{}",
+			"errorType": "status_code"
+		},
+		"Gigbucks": {
+			"url": "https://gigbucks.com/user/{}",
+			"errorType": "response_url"
+		},
+		"Kashalot": {
+			"url": "https://kashalot.com/users/{}/",
+			"errorType": "status_code"
+		},
+		"Angara": {
+			"url": "https://angara.net/user/{}",
+			"errorType": "status_code"
+		},
+		"yamaya.ru": {
+			"url": "https://yamaya.ru/profile/?{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<h1 class=\"zzz\"></h1>"
+			],
+			"presenceMsg": [
+				"Skype:</td>"
+			]
+		},
+		"Soundgym": {
+			"url": "https://www.soundgym.co/member/profile?m={}",
+			"errorType": "response_url"
+		},
+		"donate.stream": {
+			"url": "https://donate.stream/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"xgm.guru": {
+			"url": "https://xgm.guru/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Авторизация"
+			],
+			"presenceMsg": [
+				"Активность:"
+			]
+		},
+		"Prokoni": {
+			"url": "https://www.prokoni.ru/forum/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Указанный пользователь не найден"
+			]
+		},
+		"Mixupload": {
+			"url": "https://mixupload.com/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"Последняя активность"
+			]
+		},
+		"Serveradmin": {
+			"url": "https://serveradmin.ru/author/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Not Found"
+			]
+		},
+		"Nesiditsa": {
+			"url": "https://nesiditsa.ru/members/{}/",
+			"errorType": "status_code"
+		},
+		"Psyera": {
+			"url": "https://psyera.ru/user/{}",
+			"errorType": "status_code"
+		},
+		"W3challs": {
+			"url": "https://w3challs.com/profile/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>404 Page not found – W3Challs Hacking Challenges</title>"
+			]
+		},
+		"Spaces": {
+			"url": "https://spaces.im/mysite/index/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"Пользователь не найден"
+			],
+			"presenceMsg": [
+				"Сделать подарок"
+			]
+		},
+		"qna.center": {
+			"url": "https://qna.center/user/{}",
+			"errorType": "response_url",
+			"unknownMsg": [
+				"<title>А не робот ли Вы?</title>"
+			]
+		},
+		"crafta.ua": {
+			"url": "https://{}.crafta.ua/",
+			"errorType": "message",
+			"errorMsg": [
+				"Page not found"
+			],
+			"presenceMsg": [
+				"cft-profile-about"
+			]
+		},
+		"Dumpor": {
+			"url": "https://dumpor.com/v/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Profile doesn&#39;t exist"
+			],
+			"presenceMsg": [
+				"user__title"
+			]
+		},
+		"prog.hu": {
+			"url": "https://prog.hu/azonosito/info/{}",
+			"errorType": "response_url"
+		},
+		"Gentlemint": {
+			"url": "https://gentlemint.com/users/{}/",
+			"errorType": "status_code"
+		},
+		"Lenov": {
+			"url": "https://lenov.ru/user/{}/",
+			"errorType": "status_code"
+		},
+		"kloomba.com": {
+			"url": "https://kloomba.com/users/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Такої сторінки не існує"
+			],
+			"presenceMsg": [
+				"останній візит"
+			]
+		},
+		"Carmasters": {
+			"url": "https://carmasters.org/search/?q={}&quick=1&type=core_members",
+			"errorType": "message",
+			"errorMsg": [
+				"Результатов поиска нет. Расширьте критерии поиска."
+			]
+		},
+		"Writercenter": {
+			"url": "https://writercenter.ru/profile/{}/",
+			"errorType": "status_code"
+		},
+		"Status Cafe": {
+			"url": "https://status.cafe/users/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Page Not Found"
+			]
+		},
+		"Fishingsib": {
+			"url": "https://www.fishingsib.ru/forum/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Указанный пользователь не найден"
+			]
+		},
+		"forums.drom.ru": {
+			"url": "https://www.forumsdrom.ru/member.php?username={}",
+			"errorType": "message",
+			"presenceMsg": [
+				"Просмотр профиля:"
+			]
+		},
+		"ImgUp.cz": {
+			"url": "https://imgup.cz/{}",
+			"errorType": "status_code",
+			"unknownMsg": [
+				"Composer detected issues in your platform"
+			]
+		},
+		"Maccentre": {
+			"url": "https://maccentre.ru/board/profile.php?mode=viewprofile&u={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Извините, такого пользователя не существует"
+			]
+		},
+		"Coders Rank": {
+			"url": "https://profile.codersrank.io/user/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"not a registered member"
+			],
+			"regexCheck": "^[a-zA-Z0-9](?:[a-zA-Z0-9]|-(?=[a-zA-Z0-9])){0,38}$"
+		},
+		"Caduser": {
+			"url": "https://www.caduser.ru/forum/userlist.php?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"По вашему запросу ничего не найдено."
+			]
+		},
+		"Painters-online": {
+			"url": "https://www.painters-online.co.uk/artists/{}/",
+			"errorType": "status_code"
+		},
+		"Hellboundhackers": {
+			"url": "https://www.hellboundhackers.org/user/{}.html",
+			"errorType": "response_url"
+		},
+		"Votetags": {
+			"url": "https://www.votetags.info/author/{}/",
+			"errorType": "message",
+			"errorMsg": [
+				"<title>Page Not Found"
+			],
+			"unknownMsg": [
+				"<title>Bot Verification"
+			]
+		},
+		"Alushta24": {
+			"url": "https://alushta24.org/user/{}/",
+			"errorType": "response_url",
+			"presenceMsg": [
+				"class=\"profile-info\""
+			]
+		},
+		"LiveTrack24": {
+			"url": "https://www.livetrack24.com/user/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"not found"
+			],
+			"presenceMsg": [
+				"profileinfodiv"
+			]
+		},
+		"Admire Me": {
+			"url": "https://admireme.vip/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Page Not Found"
+			]
+		},
+		"Empretienda AR": {
+			"url": "https://{}.empretienda.com.ar",
+			"errorType": "status_code"
+		},
+		"Connosr": {
+			"url": "https://www.connosr.com/@{}",
+			"errorType": "status_code"
+		},
+		"Minecraft-statistic": {
+			"url": "https://minecraft-statistic.net/ru/player/{}.html",
+			"errorType": "status_code"
+		},
+		"Vezha": {
+			"url": "https://vezha.com/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Пользователь не зарегистрирован"
+			]
+		},
+		"Studwork": {
+			"url": "https://studwork.org/info/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"herdun"
+			],
+			"presenceMsg": [
+				"Имя пользователя"
+			]
+		},
+		"YaPishu.net": {
+			"url": "https://yapishu.net/user/{}",
+			"errorType": "status_code",
+			"headers": {
+				"Cookie": "hc=1"
+			}
+		},
+		"Hackerrank": {
+			"url": "https://www.hackerrank.com/profile/{}",
+			"urlProbe": "https://www.hackerrank.com/rest/contests/master/hackers/{}/profile",
+			"errorType": "status_code",
+			"regexCheck": "^[^\\.]+$"
+		},
+		"Lesswrong": {
+			"url": "https://www.lesswrong.com/users/@{}",
+			"urlProbe": "https://www.lesswrong.com/graphql?query=%7B%20user(input%3A%20%7Bselector%3A%20%7Bslug%3A%20%22{}%22%7D%7D)%20%7B%20result%20%7B%20displayName%20%7D%20%7D%20%7D",
+			"errorType": "message",
+			"presenceMsg": [
+				"displayName"
+			]
+		},
+		"Salon24.pl": {
+			"url": "https://www.salon24.pl/u/{}/",
+			"errorType": "message",
+			"presenceMsg": [
+				"- salon24.pl</title>"
+			],
+			"regexCheck": "^[^.\\u3040-\\u30ff\\u3400-\\u4dbf\\u4e00-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff]+$"
+		},
+		"LinkedIn": {
+			"url": "https://linkedin.com/in/{}",
+			"errorType": "status_code",
+			"regexCheck": "^[a-zA-Z0-9_-]{3,100}$",
+			"headers": {
+				"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+				"Accept-Language": "en-US,en;q=0.9",
+				"Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
+			}
+		},
+		"PentesterLab": {
+			"url": "https://pentesterlab.com/profile/{}",
+			"errorType": "status_code"
+		},
+		"Warpcast": {
+			"url": "https://warpcast.com/{}",
+			"urlProbe": "https://client.warpcast.com/v2/user-by-username?username={}",
+			"errorType": "status_code"
+		},
+		"Zora": {
+			"url": "https://zora.co/@{}",
+			"errorType": "status_code"
+		},
+		"Revolut.me": {
+			"url": "https://revolut.me/{}",
+			"urlProbe": "https://revolut.me/api/web-profile/{}",
+			"errorType": "status_code"
+		},
+		"Fragment": {
+			"url": "https://fragment.com/username/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"Available"
+			],
+			"presenceMsg": [
+				"tm-wallet"
+			]
+		},
+		"Paragraph": {
+			"url": "https://paragraph.com/@{}",
+			"urlProbe": "https://paragraph.com/api/blogs/@{}",
+			"errorType": "status_code"
+		},
+		"Spatial": {
+			"url": "https://www.spatial.io/@{}",
+			"errorType": "status_code"
+		},
+		"forum.fibra.click": {
+			"url": "https://forum.fibra.click/u/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"NotFound"
+			],
+			"presenceMsg": [
+				"\"attributes\":{\"username\""
+			],
+			"italian": true
+		},
+		"modellismo.net": {
+			"url": "https://www.modellismo.net/forum/index.php/member.php?username={}",
+			"errorType": "message",
+			"presenceMsg": [
+				"class=\"smallfont list_no_decoration profilefield_list\""
+			],
+			"italian": true
+		},
+		"forum.crocieristi.it": {
+			"url": "https://forum.crocieristi.it/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"immobilio.it": {
+			"url": "https://immobilio.it/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"forum.gamesource.it": {
+			"url": "https://forum.gamesource.it/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"ninjaclub.ninjabet.it": {
+			"url": "https://ninjaclub.ninjabet.it/user/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"feddit.it": {
+			"url": "https://feddit.it/u/{}",
+			"urlProbe": "https://feddit.it/api/v3/user?username={}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"video.cnr.it": {
+			"url": "https://video.cnr.it/a/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"lore.livellosegreto.it": {
+			"url": "https://lore.livellosegreto.it/user/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"community.omniavis.it": {
+			"url": "https://community.omniavis.it/u/{}",
+			"urlProbe": "https://community.omniavis.it/u/{}.json",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"forum.italia.it": {
+			"url": "https://forum.italia.it/u/{}",
+			"urlProbe": "https://forum.italia.it/u/{}.json",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"forum.remote.it": {
+			"url": "https://forum.remote.it/u/{}",
+			"urlProbe": "https://forum.remote.it/u/{}.json",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"wiki.archivioperilcinemaindipendenteitaliano.it": {
+			"url": "https://wiki.archivioperilcinemaindipendenteitaliano.it/index.php/User:{}",
+			"errorType": "message",
+			"errorMsg": [
+				"mw-userpage-userdoesnotexist"
+			],
+			"presenceMsg": [
+				"ns-2",
+				"mw-body-content"
+			],
+			"italian": true
+		},
+		"hubzilla.diaspo.it": {
+			"url": "https://hubzilla.diaspo.it/channel/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"lemmy.grys.it": {
+			"url": "https://lemmy.grys.it/u/{}",
+			"urlProbe": "https://lemmy.grys.it/api/v3/user?username={}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"social.gl-como.it": {
+			"url": "https://social.gl-como.it/profile/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"diggita.com": {
+			"url": "https://diggita.com/u/{}",
+			"urlProbe": "https://diggita.com/api/v3/user?username={}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"gitea.micso.it": {
+			"url": "https://gitea.micso.it/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"gitea.unipr.it": {
+			"url": "https://gitea.unipr.it/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"gitlab.polito.it": {
+			"url": "https://gitlab.polito.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"www.ciaocrossclub.it": {
+			"url": "https://www.ciaocrossclub.it/root/phpBB3/memberlist.php?mode=viewprofile&un={}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"www.xcitingtheclub.it": {
+			"url": "https://www.xcitingtheclub.it/Forum/memberlist.php?mode=viewprofile&un={}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"git.cle.ar.it": {
+			"url": "https://git.cle.ar.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"git.portale-stac.it": {
+			"url": "https://git.portale-stac.it/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"git.walbeck.it": {
+			"url": "https://git.walbeck.it/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"gitlab.hpc.cineca.it": {
+			"url": "https://gitlab.hpc.cineca.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"breitband.bz.it": {
+			"url": "https://breitband.bz.it/u/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"NotFound"
+			],
+			"presenceMsg": [
+				"\"attributes\":{\"username\""
+			],
+			"italian": true
+		},
+		"energeticambiente.it": {
+			"url": "https://energeticambiente.it/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"forum.artepolis.it": {
+			"url": "https://forum.artepolis.it/u/{}/summary",
+			"errorType": "message",
+			"errorMsg": [
+				"Oops! That page doesn’t exist or is private.",
+				"wrap not-found-container"
+			],
+			"presenceMsg": [
+				"<meta name=\"generator\" content=\"Discourse"
+			],
+			"italian": true
+		},
+		"forum.diabloitaliafans.it": {
+			"url": "https://forum.diabloitaliafans.it/u/{}/summary",
+			"errorType": "message",
+			"errorMsg": [
+				"Oops! That page doesn’t exist or is private.",
+				"wrap not-found-container"
+			],
+			"presenceMsg": [
+				"<meta name=\"generator\" content=\"Discourse"
+			],
+			"italian": true
+		},
+		"forum.metagame.info": {
+			"url": "https://forum.metagame.info/u/{}/summary",
+			"errorType": "message",
+			"errorMsg": [
+				"Oops! That page doesn’t exist or is private.",
+				"wrap not-found-container"
+			],
+			"presenceMsg": [
+				"<meta name=\"generator\" content=\"Discourse"
+			],
+			"italian": true
+		},
+		"members.ticino.com": {
+			"url": "https://members.ticino.com/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"milanworld.net": {
+			"url": "https://milanworld.net/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"alverde.net/forum": {
+			"url": "https://alverde.net/forum/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"oddsforest.robinodds.it": {
+			"url": "https://oddsforest.robinodds.it/u/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"NotFound"
+			],
+			"presenceMsg": [
+				"\"attributes\":{\"username\""
+			],
+			"italian": true
+		},
+		"nuovacaptur.it": {
+			"url": "https://nuovacaptur.it/u/{}",
+			"errorType": "message",
+			"errorMsg": [
+				"NotFound"
+			],
+			"presenceMsg": [
+				"\"attributes\":{\"username\""
+			],
+			"italian": true
+		},
+		"www.pasqualepalomba.it": {
+			"url": "https://www.pasqualepalomba.it/members/{}/",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"www.podistiavisforli.it": {
+			"url": "https://www.podistiavisforli.it/forums/users/{}/",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"git.unimore.it": {
+			"url": "https://git.unimore.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"forum.informaticagames.com": {
+			"url": "https://forum.informaticagames.com/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"forgejo.it": {
+			"url": "https://forgejo.it/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"git.golem.linux.it": {
+			"url": "https://git.golem.linux.it/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"forum.the-west.it": {
+			"url": "https://forum.the-west.it/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"wiki.pnlug.it": {
+			"url": "https://wiki.pnlug.it/index.php?title=User:{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"ufopedia.it": {
+			"url": "https://ufopedia.it/User:{}.html",
+			"errorType": "message",
+			"presenceMsg": [
+				"class=\"mw-usertoollinks\"",
+				"class=\"mw-userlink\""
+			],
+			"italian": true
+		},
+		"forum.gruppoesperti.it": {
+			"url": "https://forum.gruppoesperti.it/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"forum.temperaturabasale.it/forum": {
+			"url": "https://forum.temperaturabasale.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"labatteria.it/forum": {
+			"url": "https://labatteria.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"unavitainsella.it/phpbb3": {
+			"url": "https://unavitainsella.it/phpbb3/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.amirel.it/forum": {
+			"url": "https://www.amirel.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.ilsitodelfaidate.it/FDTForum": {
+			"url": "https://www.ilsitodelfaidate.it/FDTForum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.mondocriceto.it/forum": {
+			"url": "https://www.mondocriceto.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"forum.grnet.it": {
+			"url": "https://forum.grnet.it/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"northek.it/forum": {
+			"url": "https://northek.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"win.oasisitalia.it/public": {
+			"url": "https://win.oasisitalia.it/public/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.celtics.it/forum": {
+			"url": "https://www.celtics.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.metallized.it/forum": {
+			"url": "https://www.metallized.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"forum.iltexano.it": {
+			"url": "https://forum.iltexano.it/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.dccworld.it/forum": {
+			"url": "https://www.dccworld.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.freeforall.it/forum": {
+			"url": "https://www.freeforall.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.lawguild.it/forum": {
+			"url": "https://www.lawguild.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.photobit-forum.it/phpbb": {
+			"url": "https://www.photobit-forum.it/phpbb/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.supporto-on-line.it/family": {
+			"url": "https://www.supporto-on-line.it/family/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"cinematech.it/forum": {
+			"url": "https://cinematech.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"zapzaptv.it/forum": {
+			"url": "https://zapzaptv.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"forum.infotdgeova.it": {
+			"url": "https://forum.infotdgeova.it/memberlist.php?mode=viewprofile&un={}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"forum.pirovagando.it": {
+			"url": "https://forum.pirovagando.it/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"forum.tennisteen.it": {
+			"url": "https://forum.tennisteen.it/u/{}/summary",
+			"errorType": "message",
+			"errorMsg": [
+				"Oops! That page doesn’t exist or is private.",
+				"wrap not-found-container"
+			],
+			"presenceMsg": [
+				"<meta name=\"generator\" content=\"Discourse"
+			],
+			"italian": true
+		},
+		"forum.tranquil.it": {
+			"url": "https://forum.tranquil.it/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"social.apreslanu.it": {
+			"url": "https://social.apreslanu.it/@{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"forum.sudety.it": {
+			"url": "https://forum.sudety.it/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"arten.bl.it/forum": {
+			"url": "https://arten.bl.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"mylittlepony.it/forum": {
+			"url": "https://mylittlepony.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.anlaids.it/forum": {
+			"url": "https://www.anlaids.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.clubcento.it/forum": {
+			"url": "https://www.clubcento.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"retrohead.it/forum": {
+			"url": "https://retrohead.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"www.secondegenerazioni.it/forum": {
+			"url": "https://www.secondegenerazioni.it/forum/search.php?author={}",
+			"errorType": "message",
+			"presenceMsg": [
+				"mode=viewprofile&amp;u="
+			],
+			"italian": true
+		},
+		"progettodighe.it/forum": {
+			"url": "https://progettodighe.it/forum/search.php?author={}",
+			"errorType": "message",
+			"errorMsg": [
+				"Подходящих тем или сообщений не найдено.",
+				"Er zijn geen resultaten gevonden."
+			],
+			"presenceMsg": [
+				"postprofile",
+				" username-coloured"
+			],
+			"italian": true
+		},
+		"community.luoghidellamemoriapuglia.it": {
+			"url": "https://community.luoghidellamemoriapuglia.it/u/{}/summary",
+			"errorType": "message",
+			"errorMsg": [
+				"Oops! That page doesn’t exist or is private.",
+				"wrap not-found-container"
+			],
+			"presenceMsg": [
+				"<meta name=\"generator\" content=\"Discourse"
+			],
+			"italian": true
+		},
+		"forum.esodatidelsuperbonus.it": {
+			"url": "https://forum.esodatidelsuperbonus.it/u/{}/summary",
+			"errorType": "message",
+			"errorMsg": [
+				"Oops! That page doesn’t exist or is private.",
+				"wrap not-found-container"
+			],
+			"presenceMsg": [
+				"<meta name=\"generator\" content=\"Discourse"
+			],
+			"italian": true
+		},
+		"dei-gitlab.dei.unibo.it": {
+			"url": "https://dei-gitlab.dei.unibo.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"dvcs.apice.unibo.it": {
+			"url": "https://dvcs.apice.unibo.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"gitlab.dei.unipd.it": {
+			"url": "https://gitlab.dei.unipd.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"gitlab.di.unimi.it": {
+			"url": "https://gitlab.di.unimi.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"gitlab.inf.unibz.it": {
+			"url": "https://gitlab.inf.unibz.it/{}",
+			"errorType": "message",
+			"presenceMsg": [
+				"js-user-profile-actions"
+			],
+			"italian": true
+		},
+		"onlyg.it": {
+			"url": "https://onlyg.it/{}",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"forum.duegieditrice.it": {
+			"url": "https://forum.duegieditrice.it/search.php?author={}",
+			"errorType": "message",
+			"presenceMsg": [
+				"mode=viewprofile&amp;u="
+			],
+			"italian": true
+		},
+		"forum.esadecimale.it": {
+			"url": "https://forum.esadecimale.it/u/{}/summary",
+			"errorType": "message",
+			"errorMsg": [
+				"Oops! That page doesn’t exist or is private.",
+				"wrap not-found-container"
+			],
+			"presenceMsg": [
+				"<meta name=\"generator\" content=\"Discourse"
+			],
+			"italian": true
+		},
+		"forum.olinfo.it": {
+			"url": "https://forum.olinfo.it/u/{}/summary",
+			"errorType": "message",
+			"errorMsg": [
+				"Oops! That page doesn’t exist or is private.",
+				"wrap not-found-container"
+			],
+			"presenceMsg": [
+				"<meta name=\"generator\" content=\"Discourse"
+			],
+			"italian": true
+		},
+		"stereo.kenobit.it": {
+			"url": "https://stereo.kenobit.it/@{}",
+			"urlProbe": "https://stereo.kenobit.it/.well-known/webfinger?resource=acct:{}@stereo.kenobit.it",
+			"errorType": "status_code",
+			"italian": true
+		},
+		"avmagazine.it/forum": {
+			"url": "https://avmagazine.it/forum/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		},
+		"propit.it": {
+			"url": "https://propit.it/members/?username={}",
+			"errorType": "message",
+			"errorMsg": [
+				"The requested page could not be found.",
+				"The specified member cannot be found. Please enter a member",
+				"Указанный пользователь не найден. Пожалуйста, введите другое имя.",
+				"Le membre spécifié est introuvable. Veuillez saisir le nom complet d'un membre.",
+				"Belirtilen üye bulunamadı. Lütfen bir üyenin tam adını giriniz.",
+				"Das angegebene Mitglied kann nicht gefunden werden. Bitte gib",
+				"Het gespecificeerde lid kan niet gevonden worden."
+			],
+			"presenceMsg": [
+				"Вы должны быть авторизованы, чтобы выполнить это действие или просмотреть эту страницу.",
+				"Для того, чтобы это сделать, нужно сначала войти на форум.",
+				"You must be logged-in to do that.",
+				"You must be logged in to do that.",
+				"הינך נדרש להתחבר כדי לבצע פעולה זו.",
+				"برای انجام این کار باید به انجمن ورود کنید",
+				"memberHeader-content",
+				"profilePage",
+				"Du musst eingeloggt sein, um das zu tun.",
+				"Dazu muss man eingeloggt sein.",
+				"Je moet ingelogd zijn om dat te doen."
+			],
+			"italian": true
+		}
+	}
+}
